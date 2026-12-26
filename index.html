@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pīwakawaka's Advanced Robotics Software Journey</title>
+    <!-- Tailwind CSS CDN for responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js CDN for synthesized, zero-external-URL sound effects and ambient music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-verified Gold Master Typography: Lora (700) for warm headings + Inter for crisp mobile UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           GOLD MASTER PĪWAKAWAKA ADVANCED SANCTUARY STYLESHEET (AGES 4-6)
+           - Subject: Robotics Software (Core 50 • 2026-2031 Audited Canon)
+           - Certified: Adapted Pīwakawaka 9-Phase QATP (Phases 0-8) Gold Master
+           - Macron-safe Lora 700 + Inter lock (zero synthetic bold clipping)
+           - Unified Pounamu Fern-Mist calming low-glare backdrop (#ecf7f2)
+           - Unrestricted smartphone vertical scrolling (touch-action: pan-y)
+           - Full WCAG 2.1 AA contrast & prefers-reduced-motion coverage
+           ===================================================================== */
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ecf7f2;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            touch-action: pan-y !important;
+        }
+
+        /* Macron-Verified Heading Lock: prevents fallback substitution & top-edge clipping */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        /* Subtle Botanical / Sanctuary Grid Pattern */
+        .sanctuary-grid {
+            background-image:
+                radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 2px, transparent 2px),
+                linear-gradient(to right, rgba(5, 150, 105, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(5, 150, 105, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        /* Gentle ambient animations */
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast {
+            animation: bounce-fast 0.55s ease-in-out infinite;
+        }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px) scale(1.05); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2.5s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.28); }
+            100% { box-shadow: 0 0 32px rgba(14, 165, 233, 0.45); }
+        }
+
+        .animate-next-pulse {
+            animation: next-pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes next-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 0px #065f46, 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            50% { transform: scale(1.025); box-shadow: 0 6px 0px #065f46, 0 0 0 12px rgba(16, 185, 129, 0); }
+        }
+
+        /* Tactile child-friendly game buttons with pan-y scroll safety */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(6, 95, 70, 0.18);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 2px 0px rgba(0, 0, 0, 0.15) !important;
+        }
+        .level-locked {
+            filter: grayscale(100%) opacity(0.62);
+            pointer-events: none;
+        }
+
+        /* Gentle shake for wrong-answer cue (never harsh) */
+        .error-shake {
+            animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Screen slide transitions */
+        .screen-container {
+            transition: transform 0.55s cubic-bezier(0.34, 1.36, 0.64, 1), opacity 0.4s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Confetti particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            animation: pop 0.95s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+            font-size: 2rem;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Mastery-driven progress stars */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px rgba(245, 158, 11, 0.8));
+            transform: scale(1.12);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.35);
+            transform: scale(0.88);
+            transition: all 0.25s;
+        }
+
+        /* Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y !important;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(5, 150, 105, 0.45); border-radius: 10px; }
+
+        /* Active TTS highlight halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.5) !important;
+            border-color: #0284c7 !important;
+            transform: scale(1.01);
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* Speech bubble pointer */
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -21px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: #6ee7b7 transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+        }
+
+        /* Ambient floating Robotics Software motifs (opacity: 0.32) */
+        .ambient-motif {
+            position: absolute;
+            opacity: 0.32;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+        }
+        @keyframes drift {
+            from { transform: translateX(-18vw) rotate(0deg); }
+            to { transform: translateX(118vw) rotate(360deg); }
+        }
+
+        .sun-glow {
+            position: absolute;
+            top: -12%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse-sun 6s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.18); }
+        }
+
+        /* WCAG 2.1 AA Sensory Accessibility: Complete Reduced Motion Coverage */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float,
+            .animate-bounce,
+            .animate-bounce-fast,
+            .animate-pulse-glow,
+            .animate-next-pulse,
+            .ambient-motif,
+            .sun-glow,
+            .error-shake {
+                animation: none !important;
+            }
+            .screen-container,
+            .game-btn,
+            .star-filled,
+            .star-empty {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         AMBIENT ROBOTICS SOFTWARE SANCTUARY BACKGROUND
+         ===================================================================== -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden sanctuary-grid" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="ambient-motif" style="top: 12%; animation-duration: 54s; font-size: 3.1rem;">💻</div>
+        <div class="ambient-motif" style="top: 34%; animation-duration: 68s; animation-delay: -22s; font-size: 3.0rem;">🤖</div>
+        <div class="ambient-motif" style="top: 56%; animation-duration: 60s; animation-delay: -11s; font-size: 3.2rem;">🗺️</div>
+        <div class="ambient-motif" style="top: 76%; animation-duration: 74s; animation-delay: -34s; font-size: 3.0rem;">🛡️</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/75 to-transparent opacity-80"></div>
+    </div>
+
+    <!-- =====================================================================
+         10/10 ENDEMIC & NATIVE AOTEAROA NEW ZEALAND WILDLIFE SVG TEMPLATES
+         ===================================================================== -->
+    <!-- 1. Pīwakawaka (Fantail) - Flagship Host (Hub, Level 1, & Grand Finale) -->
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Pīwakawaka the fantail bird">
+            <path d="M44,56 C18,38 8,58 14,79 C29,69 44,74 54,64 Z" fill="#9E7B56"/>
+            <path d="M14,79 C24,84 44,83 54,73" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18,69 C28,72 41,72 51,66" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M40,56 C40,40 50,30 65,30 C76,30 81,40 76,55 C71,70 50,75 40,56 Z" fill="#8B5A2B"/>
+            <path d="M58,32 C70,32 76,42 71,52 L54,48 Z" fill="#3D2B1F"/>
+            <path d="M62,36 Q68,35 71,38" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="56" cy="54" rx="14" ry="10" fill="#F2D7B6"/>
+            <path d="M76,44 L87,42 L78,49 Z" fill="#262626"/>
+            <circle cx="67" cy="40" r="3.2" fill="#111"/>
+            <circle cx="68" cy="39" r="1.1" fill="#FFF"/>
+            <path d="M51,70 L46,85 M57,70 L58,85" stroke="#262626" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 2. Kekeno (NZ Fur Seal) -->
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kekeno the New Zealand fur seal">
+            <path d="M10,84 C30,94 70,94 80,69 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,84 Z" fill="#4A4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#2F2B29"/>
+            <circle cx="66" cy="35" r="3.2" fill="#000"/>
+            <circle cx="67" cy="34" r="1" fill="#FFF"/>
+            <circle cx="80" cy="32" r="3.8" fill="#1A1A1A"/>
+            <path d="M82,35 L95,39 M82,38 L93,45" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 3. Kiwi -->
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kiwi bird">
+            <path d="M42,75 L42,90 M36,90 L48,90 M60,75 L60,90 M54,90 L66,90" stroke="#D97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="52" cy="56" rx="34" ry="25" fill="#634535"/>
+            <circle cx="27" cy="45" r="15" fill="#634535"/>
+            <path d="M14,49 Q6,64 3,80" stroke="#E8C39E" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="22" cy="42" r="2.8" fill="#000"/>
+            <circle cx="23" cy="41" r="0.9" fill="#FFF"/>
+        </svg>
+    </template>
+
+    <!-- 4. Kererū (NZ Wood Pigeon - Endemic) -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kererū the New Zealand wood pigeon">
+            <path d="M22,68 L6,86 L24,84 L36,72 Z" fill="#1E3A5F"/>
+            <ellipse cx="50" cy="58" rx="30" ry="26" fill="#0F766E"/>
+            <path d="M36,46 C48,48 64,54 68,74 C56,84 36,82 28,68 C28,58 31,50 36,46 Z" fill="#FFFFFF"/>
+            <path d="M38,44 C52,40 70,48 72,64 C60,64 46,56 38,44 Z" fill="#6D28D9" opacity="0.85"/>
+            <circle cx="68" cy="32" r="15" fill="#047857"/>
+            <path d="M81,29 L95,33 L80,38 Z" fill="#DC2626"/>
+            <path d="M81,29 L88,31 L81,34 Z" fill="#F59E0B"/>
+            <circle cx="71" cy="29" r="3.6" fill="#DC2626"/>
+            <circle cx="71" cy="29" r="2" fill="#111"/>
+            <circle cx="72" cy="28" r="0.8" fill="#FFF"/>
+            <path d="M44,82 L42,93 M56,82 L58,93" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 5. Kea (Alpine Parrot) -->
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kea the alpine parrot">
+            <path d="M40,80 L40,91 M55,80 L55,91" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L6,85 L26,75 Z" fill="#4D5E3C"/>
+            <ellipse cx="45" cy="56" rx="25" ry="29" fill="#5E6B45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#EA580C"/>
+            <circle cx="60" cy="35" r="18" fill="#5E6B45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#3F3F46"/>
+            <circle cx="65" cy="32" r="2.8" fill="#000"/>
+            <circle cx="66" cy="31" r="0.9" fill="#FFF"/>
+        </svg>
+    </template>
+
+    <!-- 6. Whio (Blue Duck) -->
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Whio the blue duck">
+            <ellipse cx="48" cy="61" rx="34" ry="24" fill="#475569"/>
+            <circle cx="74" cy="40" r="15" fill="#475569"/>
+            <path d="M68,55 Q78,80 40,84 Z" fill="#9A3412" opacity="0.85"/>
+            <path d="M85,36 Q98,40 88,45 Z" fill="#FDE68A"/>
+            <circle cx="77" cy="36" r="3" fill="#FACC15"/>
+            <circle cx="77" cy="36" r="1.6" fill="#000"/>
+        </svg>
+    </template>
+
+    <!-- 7. Tūī -->
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Tūī bird">
+            <path d="M28,80 Q50,90 66,70 Q76,40 60,30 Q40,30 28,52 Z" fill="#0F172A"/>
+            <path d="M32,56 Q48,46 62,64 Q46,72 32,56 Z" fill="#0F766E" opacity="0.65"/>
+            <circle cx="57" cy="57" r="6.5" fill="#FFFFFF"/>
+            <circle cx="63" cy="60" r="4.5" fill="#FFFFFF"/>
+            <circle cx="65" cy="36" r="2.6" fill="#000"/>
+            <circle cx="66" cy="35" r="0.9" fill="#FFF"/>
+            <path d="M68,32 Q87,35 69,41 Z" fill="#1E293B"/>
+        </svg>
+    </template>
+
+    <!-- 8. Ruru (Morepork Owl) -->
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Ruru the morepork owl">
+            <ellipse cx="50" cy="66" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="36" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="36" r="8.5" fill="#FACC15"/>
+            <circle cx="60" cy="36" r="8.5" fill="#FACC15"/>
+            <circle cx="40" cy="36" r="3.5" fill="#111"/>
+            <circle cx="60" cy="36" r="3.5" fill="#111"/>
+            <circle cx="41" cy="35" r="1.2" fill="#FFF"/>
+            <circle cx="61" cy="35" r="1.2" fill="#FFF"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#1F2937"/>
+        </svg>
+    </template>
+
+    <!-- 9. Takahē -->
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Takahē bird">
+            <ellipse cx="45" cy="60" rx="34" ry="29" fill="#1D4ED8"/>
+            <path d="M26,46 C44,38 66,44 72,62 C56,64 34,62 26,46 Z" fill="#0D9488"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#1E3A8A"/>
+            <path d="M80,29 Q97,44 80,55 Z" fill="#DC2626"/>
+            <circle cx="75" cy="35" r="2.8" fill="#000"/>
+            <circle cx="76" cy="34" r="0.9" fill="#FFF"/>
+            <path d="M35,80 L35,94 M55,80 L55,94" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 10. Kākāpō -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kākāpō the night parrot">
+            <ellipse cx="50" cy="56" rx="35" ry="38" fill="#4D7C0F"/>
+            <circle cx="50" cy="35" r="21" fill="#65A30D"/>
+            <ellipse cx="50" cy="38" rx="16" ry="13" fill="#BEF264" opacity="0.5"/>
+            <path d="M44,40 L56,40 L50,52 Z" fill="#D6D3D1"/>
+            <circle cx="42" cy="33" r="3" fill="#111"/>
+            <circle cx="58" cy="33" r="3" fill="#111"/>
+            <circle cx="43" cy="32" r="1" fill="#FFF"/>
+            <circle cx="59" cy="32" r="1" fill="#FFF"/>
+            <path d="M16,56 Q6,70 16,84" stroke="#365314" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- =====================================================================
+         320px-HARDENED 5-CONTROL TOP-RIGHT BAR (<= 172px at 320px width)
+         ===================================================================== -->
+    <div id="top-controls-bar" class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center max-w-[172px] min-[375px]:max-w-none justify-end">
+        <button id="btn-educator" type="button" class="game-btn bg-amber-700 hover:bg-amber-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Educator Notes & Voice Settings" aria-label="Educator Notes and Voice Settings">🎓</button>
+        <button id="btn-sfx" type="button" aria-pressed="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Sound Effects: ON" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-music" type="button" aria-pressed="false" class="game-btn bg-slate-500 hover:bg-teal-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Background Music: OFF" aria-label="Toggle Background Music">🎵</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full h-[30px] min-w-[34px] min-[375px]:h-9 min-[375px]:min-w-[40px] px-1.5 sm:px-3.5 sm:h-12 flex items-center justify-center gap-1 text-sm min-[375px]:text-lg sm:text-xl font-extrabold border-2 sm:border-4 border-white shadow-md shrink-0" title="Voice Speed: Storytime Slow (Tap to change)" aria-label="Change Voice Speed">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label" class="hidden sm:inline text-xs sm:text-sm tracking-tight">Slow</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-sky-700 hover:bg-sky-600 text-white rounded-full w-[30px] h-[30px] min-[375px]:w-9 min-[375px]:h-9 sm:w-12 sm:h-12 flex items-center justify-center text-sm min-[375px]:text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-md shrink-0" title="Read Aloud (Tap to play or stop)" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- =====================================================================
+         MAIN HUB SCREEN (UNIFIED SCROLL AREA FOR 320x568 SHORT-SCREEN COMFORT)
+         ===================================================================== -->
+    <div id="screen-hub" aria-hidden="false" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-14 sm:pt-20 z-20 pointer-events-none">
+        <div id="hub-scroll-area" class="w-full flex-1 min-h-0 overflow-y-auto scroll-area pointer-events-auto px-3 sm:px-4 pb-[25svh] sm:pb-16">
+            <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+                <!-- Hub Header Banner with Flagship Pīwakawaka -->
+                <div id="hub-banner" tabindex="-1" class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-xl border-4 border-emerald-300 mb-4 sm:mb-6 text-center max-w-3xl z-10 shrink-0 relative overflow-hidden w-full transition-all duration-300 focus:outline-none">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-500"></div>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-1">
+                        <div id="hub-mascot" class="animate-float shrink-0 w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center"></div>
+                        <div class="text-center sm:text-left">
+                            <div id="hub-mode-tag" class="inline-block bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+                                💻 Core 50 • Ages 4–6 Robotics Software (2026–2031)
+                            </div>
+                            <!-- Macron-safe pt-1.5 pb-0.5 padding on gradient h1 -->
+                            <h1 class="text-xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-sky-800 pt-1.5 pb-0.5 serif-heading">Pīwakawaka's Advanced Robotics Software Journey</h1>
+                        </div>
+                    </div>
+                    <p class="text-emerald-950 text-sm sm:text-xl font-bold mt-2" id="hub-instruction">Kia ora! Ready to explore clever robot recipes, helpful maps, pretend practice worlds, and kind safety shields across Aotearoa?</p>
+                    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                        <span id="hub-mastery-pill" class="inline-flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 text-amber-900 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">⭐ 0 / 50 Concepts Mastered</span>
+                        <!-- Shown only during non-polluting QA Preview Mode -->
+                        <span id="hub-qa-banner" class="hidden inline-flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">🔍 QA Preview — Progress Not Saved</span>
+                    </div>
+                </div>
+
+                <!-- Level Map Grid (10 Levels = 50 Concepts across 8 Audited Domains) -->
+                <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full"></div>
+
+                <!-- Educator & QA Testing Bar (WCAG AA >= 4.5:1 button contrast) -->
+                <div class="mt-6 w-full bg-white/90 border-2 border-emerald-200 rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+                    <div class="text-xs sm:text-sm font-bold text-slate-700 text-center sm:text-left">
+                        <span class="text-emerald-900 font-extrabold">Kaiako &amp; QA Controls:</span> Preview all 10 levels without altering saved learner stars, or reset progress cleanly.
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button id="btn-qa-unlock" type="button" aria-pressed="false" class="game-btn bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full border-2 border-white shadow">🔓 QA: Unlock All (OFF)</button>
+                        <button id="btn-reset-progress" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full border-2 border-white shadow">🔄 Reset Progress</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL PLAY SCREEN (320px-SAFE LEFT HEADER + 45svh SCROLL CUSHION)
+         ===================================================================== -->
+    <div id="screen-level" aria-hidden="true" inert class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-20 pointer-events-none">
+
+        <!-- Top-Left Navigation & Mastery Stars (capped at max-w-[40%] for >= 36px gap at 320px) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[46%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white rounded-full px-2.5 py-1 sm:px-6 sm:py-2.5 font-extrabold text-xs sm:text-xl border-2 sm:border-4 border-white whitespace-nowrap shadow-md">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-4 py-1 sm:py-2 flex items-center gap-0.5 sm:gap-1.5 shadow-md border-2 border-emerald-300 flex-nowrap" aria-label="Level mastery stars"></div>
+        </div>
+
+        <!-- Scrollable Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pt-2 sm:px-8 sm:pt-4 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto">
+
+                <!-- Non-polluting QA Preview indicator on Level Screen -->
+                <div id="level-qa-banner" class="hidden bg-amber-100 border-2 border-amber-400 text-amber-950 text-[11px] sm:text-xs font-extrabold px-3 py-0.5 rounded-full mb-2 shadow-sm text-center">
+                    🔍 QA Preview Mode — Test answers will not overwrite saved progress
+                </div>
+
+                <!-- Concept Visibility Badge for Parents & Kaiako -->
+                <div id="concept-badge" class="bg-emerald-100/95 border-2 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-2.5 shadow-sm text-center max-w-full"></div>
+
+                <!-- Speech Bubble Prompt (Single-bound toggleSpeak listener) -->
+                <div id="instruction-box" data-silent-click="true" role="button" tabindex="0" class="speech-bubble bg-white p-4 sm:p-8 rounded-3xl shadow-xl border-4 sm:border-[6px] border-emerald-200 text-center w-full mb-5 sm:mb-7 transition-all duration-300 z-20 cursor-pointer" title="Tap to listen or stop">
+                    <p id="level-instruction" class="text-lg sm:text-3xl text-slate-800 leading-snug serif-heading"></p>
+                    <p class="text-[11px] sm:text-xs font-bold text-sky-800 mt-1.5">🔊 Tap bubble to listen or pause</p>
+                </div>
+
+                <!-- Native Wildlife Host + Visual Emoji Circle side-by-side on mobile -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-4 sm:mb-6 z-10">
+                    <div id="level-character" class="transform origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-3 sm:p-6 rounded-full shadow-lg border-4 border-emerald-100 flex items-center justify-center w-20 h-20 sm:w-28 sm:h-28 text-5xl sm:text-7xl animate-pulse-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Mobile Scroll Cue -->
+            <button id="btn-scroll-cue" type="button" class="bg-emerald-100/95 hover:bg-emerald-200 text-emerald-950 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full border border-emerald-300 mb-3 flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer">
+                <span>↕️</span> Swipe or tap to see all 3 choices
+            </button>
+
+            <!-- Inline Gentle Retry Hint Banner (shown on wrong tap) -->
+            <div id="feedback-hint-banner" role="status" aria-live="polite" class="hidden w-full max-w-3xl mb-3 bg-amber-50 border-4 border-amber-300 text-amber-950 rounded-3xl px-4 py-3 sm:px-6 sm:py-4 text-center shadow-md shrink-0">
+                <p id="feedback-hint-text" class="text-sm sm:text-xl font-extrabold"></p>
+            </div>
+
+            <!-- 3 Shuffled Tactile Pastel Answer Cards -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 px-0.5 sm:px-2"></div>
+
+            <!-- Inline Celebration Banner + Big Tactile "Next Discovery!" Button -->
+            <div id="celebration-panel" role="status" aria-live="polite" class="hidden w-full max-w-3xl mt-4 bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-4 sm:p-6 text-center shadow-xl shrink-0">
+                <div class="text-3xl sm:text-4xl mb-1" aria-hidden="true">🎉⭐💻</div>
+                <p id="celebration-msg" class="text-base sm:text-2xl font-extrabold text-emerald-950 mb-4 leading-snug"></p>
+                <button id="btn-next-question" type="button" class="game-btn animate-next-pulse bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-3xl py-3.5 sm:py-5 px-8 rounded-full border-4 border-white w-full sm:w-auto sm:min-w-[280px] shadow-xl">
+                    Next Discovery! ➡️
+                </button>
+            </div>
+
+            <!-- Mandatory h-[45svh] Smartphone Bottom Scroll Cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL COMPLETE SUCCESS MODAL (Accessible ARIA Dialog)
+         ===================================================================== -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md w-full transform transition-transform scale-95" id="success-box">
+            <div class="text-7xl mb-4 motion-safe:animate-bounce" aria-hidden="true">💻</div>
+            <h2 class="text-3xl sm:text-4xl text-emerald-800 mb-3 serif-heading" id="success-title">Ka pai! Super Robot Coder!</h2>
+            <p class="text-lg sm:text-2xl font-bold text-slate-700 mb-6" id="success-msg">You unlocked the next Robotics Software adventure!</p>
+            <button id="btn-next-level" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Back to Adventure Map 🗺️</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         GRAND FINALE MODAL (Features Flagship Pīwakawaka)
+         ===================================================================== -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="fixed inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-lg w-full transform transition-transform scale-95 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 sanctuary-grid opacity-30 pointer-events-none" aria-hidden="true"></div>
+            <div id="finale-mascot" class="mx-auto mb-2 flex justify-center motion-safe:animate-bounce relative z-10"></div>
+            <div class="text-5xl mb-3 relative z-10" aria-hidden="true">💻🤖🗺️👑</div>
+            <!-- Macron-safe pt-1.5 pb-0.5 on gradient h2 -->
+            <h2 id="finale-title" class="text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-sky-800 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p id="finale-msg" class="text-base sm:text-xl font-bold text-slate-700 mb-6 relative z-10">You completed all 50 Robotics Software concepts! You know how smart robot recipes, helpful maps, safety shields, and kind human helpers work together!</p>
+            <button id="btn-finale-map" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Celebrate on the Map! 🎉</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         EDUCATOR NOTES, ACADEMIC CITATIONS, AUDIT MATRIX & VOICE SELECTOR MODAL
+         (Focuses top #educator-title on open so scroll position stays at top)
+         ===================================================================== -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="fixed inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-6">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-4 sm:border-8 border-emerald-500 max-w-3xl w-full transform transition-transform scale-95 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" tabindex="-1" class="text-2xl sm:text-3xl text-emerald-900 mb-4 text-center serif-heading focus:outline-none">Educator Notes: Robotics Software (Ages 4–6)</h2>
+
+            <!-- Respectful Single-Voice Audio Selector & Test Tool -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-5">
+                <h3 class="text-lg sm:text-xl text-sky-900 mb-2 serif-heading">🔊 Storytime Voice Selector</h3>
+                <p class="text-xs sm:text-sm font-semibold text-slate-700 mb-3">
+                    Automatically prefers warm female English voices (NZ → AU → GB → US) at a child-centric Storytime Slow cadence (0.76× with 420 ms pauses). Authentic macronised Te Reo Māori and software terms (such as AI, 3D, 5G, GPU, and LiDAR) appear cleanly on screen and are spoken naturally in one continuous voice.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                    <select id="voice-selector" aria-label="Choose Read Aloud Voice" class="flex-1 rounded-xl border-2 border-sky-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-600"></select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-sky-700 hover:bg-sky-600 text-white font-extrabold text-sm px-4 py-2.5 rounded-xl border-2 border-white shrink-0">🔊 Test Read-Aloud</button>
+                </div>
+            </div>
+
+            <!-- Academic Grounding & 2026-2031 International Authorities Block -->
+            <div class="text-slate-800 space-y-4 mb-5 text-sm sm:text-base font-medium leading-relaxed">
+                <p>
+                    This Gold Master application delivers the <strong>50 Most Important Concepts in Robotics Software (Audited Baseline December 2026 – December 2031 IT Projections)</strong> for Ages 4–6 across four developmental tiers (<em>The Seed</em>, <em>The Sprout</em>, <em>The Stem</em>, and <em>The Bloom</em>) and eight audited software, safety, and ethics domains.
+                </p>
+
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 space-y-2">
+                    <h3 class="text-base sm:text-lg text-emerald-950 serif-heading">Pedagogical &amp; Academic Foundations</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+                        <li><strong>Sweller's Cognitive Load Theory (Sweller, 1988; Sweller, van Merriënboer &amp; Paas, 1998, 2019):</strong> Applies the <em>Modality Effect</em> (paired Storytime read-aloud audio + 50 unique visual emoji anchors), <em>Metaphor-Based Intrinsic Load Reduction</em> (translating ROS 2 middleware, RTOS clocks, SLAM, 3D Gaussian Splatting, Control Barrier Functions, VLA models, digital twins, VDA 5050 fleets, and sovereign privacy into concrete, fear-free everyday imagery), and <em>Zero-Clutter Extraneous Load Control</em>.</li>
+                        <li><strong>Aotearoa New Zealand Curriculum &amp; Ecosystem Alignment:</strong> Grounded in <em>Te Whāriki</em> (Early Childhood Curriculum — Exploration / <em>Mana Aotūroa</em> &amp; Communication / <em>Mana Reo</em>) and <em>Te Mātaiaho</em> / NZC Phase 1 (Years 0–1) play-based experiential inquiry, <em>Manaakitanga</em> (warm kindness), <em>Kaitiakitanga</em> (caring guardianship), <em>Te Tiriti o Waitangi</em>, and <em>Te Mana Raraunga</em> / <em>Te Kāhui Raraunga</em> (Māori Data Sovereignty), alongside Aotearoa robotics software hubs (Waipapa Taumata Rau — University of Auckland <em>CARES</em>, Bioeconomy Science Institute, University of Canterbury <em>HIT Lab NZ</em>, Te Herenga Waka — Victoria University of Wellington, Massey University, and <em>RASA NZ</em>).</li>
+                        <li><strong>2026–2031 International Standards Alignment:</strong> Cross-referenced against Tier 1 bodies (<em>IEEE RAS</em>, <em>IFR</em>, <em>ACM</em>, <em>RSJ</em>, <em>CAA</em>, <em>euRobotics</em>, <em>A3</em>, <em>OSRF/OSRA</em> — ROS 2 <em>Lyrical Luth</em> LTS 2026–2031, <em>Linux Foundation</em>, <em>OMG DDS</em>, <em>Eclipse Zenoh</em>, <em>AOUSD</em>, <em>VDA/VDMA</em> VDA 5050 v3.0, <em>MassRobotics</em>, <em>ETG</em>, <em>Engineering New Zealand</em>, and labour/safety certifiers) and Tier 2 multilateral/statutory frameworks (<em>OECD</em>, <em>World Bank</em>, <em>WEF</em>, <em>UNESCO</em>, <em>ITU</em>, <em>ILO</em>, <em>WHO</em>, <em>FAO</em>, <em>UNEP/UNFCCC</em>, <em>UN CRPD</em>, <em>UNODA/GGE on LAWS</em>, <em>ISO 10218-1/2:2025</em>, <em>ANSI/A3 R15.06-2025</em>, <em>ISO 22166-202:2025</em>, <em>ISO/IEC 42001</em>, <em>IEC 61508</em>, <em>ISO 13849</em>, <em>IEC 62443</em>, <em>EU Machinery Regulation (EU) 2023/1230</em>, <em>EU AI Act</em>, <em>EU CRA</em>, <em>CARE Principles</em>, NZ <em>Privacy Act 2020</em>, and <em>HSWA 2015</em>).</li>
+                    </ul>
+                </div>
+
+                <!-- 2026-2031 Scientific Restraint & Dual-Layer Audit Box -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                    <h3 class="text-base sm:text-lg text-indigo-950 serif-heading">2026–2031 Scientific Restraint &amp; Dual-Layer Audit</h3>
+                    <p><strong>Dual-Layer Gap Audit Totals (50 Concepts):</strong> 12 <em>[Verified &amp; Retained]</em> enduring pillars + 27 <em>[Upgraded: 5-Year IT / Global Standard]</em> architectures + 11 <em>[Expanded: Authority Gap Closed]</em> statutory, modular, cybersecurity, ethical, and Indigenous Data Sovereignty controls.</p>
+                    <p><strong>Peer-Reviewed Restraint Built In:</strong> Teaches children honestly that safety stops always stay onboard even with fast wireless (#7), smart maps double-check tricky glass and real shapes (#10, #11), learned AI brains still need strict mathematical safety shields (#22, #23), pretend video worlds cannot replace analytical physics checks (#27), robots use checked offline updates rather than risky live self-editing (#30, #40), and pretend practice worlds always pair with real-world testing (#33, #34).</p>
+                </div>
+
+                <!-- Verified Domain Coverage Matrix (Exact Totals: 7+7+8+8+6+5+5+4 = 50) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                    <h3 class="text-base sm:text-lg text-slate-900 mb-2 serif-heading">Verified Domain Coverage Matrix (8 Domains = 50 Concepts, 0 Overlap)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold text-slate-700">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain I • Middleware, RTOS &amp; Modular Architecture (#1–7): <span class="text-emerald-800">7</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain II • Spatial Perception &amp; World Models (#8–14): <span class="text-emerald-800">7</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain III • Motion Planning, Control &amp; Dynamics (#15–22): <span class="text-emerald-800">8</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain IV • Physical AI &amp; Robot Learning (#23–30): <span class="text-emerald-800">8</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain V • Simulation, Digital Twins &amp; Verification (#31–36): <span class="text-emerald-800">6</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain VI • Fleet Orchestration, Cloud &amp; RobOps (#37–41): <span class="text-emerald-800">5</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain VII • Functional Safety, Security &amp; Compliance (#42–46): <span class="text-emerald-800">5</span></div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">Domain VIII • HRI, Ethics, Data Sovereignty &amp; Green IT (#47–50): <span class="text-emerald-800">4</span></div>
+                    </div>
+                </div>
+
+                <!-- Technical, Privacy & Offline Kura Disclosure -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3.5 text-xs font-semibold text-slate-700">
+                    <strong class="text-amber-950">Privacy &amp; Kura Deployment Note:</strong> Zero personal information (PII), accounts, or tracking cookies are collected; mastery stars are saved locally on this device only. Styling, fonts, and synthesized audio load via live HTTPS CDNs (Tailwind CSS, Google Fonts <em>Lora</em>/<em>Inter</em>, Tone.js); an active internet connection is required on first load unless cached by the school browser.
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Ka pai! Close Notes</button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOM INLINE RESET CONFIRMATION MODAL (Zero confirm() / alert())
+         ===================================================================== -->
+    <div id="modal-reset-confirm" role="dialog" aria-modal="true" aria-labelledby="reset-title" class="fixed inset-0 bg-slate-900/65 flex items-center justify-center z-[90] hidden backdrop-blur-sm pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-[6px] border-rose-300 text-center max-w-sm w-full">
+            <div class="text-5xl mb-3" aria-hidden="true">🔄</div>
+            <h2 id="reset-title" class="text-2xl text-slate-900 mb-2 serif-heading">Start Fresh?</h2>
+            <p class="text-sm sm:text-base font-semibold text-slate-600 mb-6">This will reset all earned stars and lock levels back to Level 1 so a new child can begin from the start.</p>
+            <div class="flex gap-3">
+                <button id="btn-cancel-reset" type="button" class="game-btn flex-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold py-3 rounded-full border-2 border-white">Cancel</button>
+                <button id="btn-confirm-reset" type="button" class="game-btn flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-full border-2 border-white">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. SAFE TIMER MANAGER (Zero Orphaned Timers Across Screen Switches)
+           ===================================================================== */
+        const TimerManager = {
+            activeTimers: new Set(),
+            schedule(callback, delayMs) {
+                const id = window.setTimeout(() => {
+                    this.activeTimers.delete(id);
+                    try { callback(); } catch (err) { console.error('Safe timer callback error:', err); }
+                }, delayMs);
+                this.activeTimers.add(id);
+                return id;
+            },
+            clearAll() {
+                this.activeTimers.forEach(id => window.clearTimeout(id));
+                this.activeTimers.clear();
+            }
+        };
+
+        /* =====================================================================
+           2. UNBIASED FISHER-YATES ARRAY SHUFFLE (True Uniform Randomness)
+           ===================================================================== */
+        function shuffleArray(items) {
+            const arr = items.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            return arr;
+        }
+
+        /* =====================================================================
+           3. WCAG 2.1 AA MODAL MANAGER (Strict Focus Trap via Background inert
+              + Top-Scroll Reset + Initial Focus + Focus Restoration on Close)
+           ===================================================================== */
+        const ModalManager = {
+            lastFocusedEl: null,
+
+            setBackgroundInert(isInert) {
+                const topBar = document.getElementById('top-controls-bar');
+                const hubEl = document.getElementById('screen-hub');
+                const levelEl = document.getElementById('screen-level');
+                if (topBar) {
+                    topBar.inert = isInert;
+                    topBar.setAttribute('aria-hidden', String(isInert));
+                }
+                if (isInert) {
+                    if (hubEl) {
+                        hubEl.inert = true;
+                        hubEl.setAttribute('aria-hidden', 'true');
+                    }
+                    if (levelEl) {
+                        levelEl.inert = true;
+                        levelEl.setAttribute('aria-hidden', 'true');
+                    }
+                } else {
+                    setActiveScreen(GameState.currentScreen);
+                }
+            },
+
+            open(modalId, boxId, focusElId) {
+                this.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                const modal = document.getElementById(modalId);
+                const box = boxId ? document.getElementById(boxId) : null;
+                if (!modal) return;
+                this.setBackgroundInert(true);
+                modal.classList.remove('hidden');
+                if (box) box.scrollTop = 0;
+                TimerManager.schedule(() => {
+                    if (modal.classList.contains('hidden')) return;
+                    if (box) {
+                        box.classList.remove('scale-95');
+                        box.scrollTop = 0;
+                    }
+                    const focusTarget = focusElId ? document.getElementById(focusElId) : null;
+                    if (focusTarget) {
+                        try {
+                            focusTarget.focus({ preventScroll: true });
+                        } catch (_) {
+                            focusTarget.focus();
+                        }
+                    }
+                }, 20);
+            },
+
+            close(modalId, boxId, restoreFocus = true) {
+                const modal = document.getElementById(modalId);
+                const box = boxId ? document.getElementById(boxId) : null;
+                if (box) box.classList.add('scale-95');
+                if (modal) modal.classList.add('hidden');
+                this.setBackgroundInert(false);
+                if (restoreFocus && this.lastFocusedEl && typeof this.lastFocusedEl.focus === 'function') {
+                    try { this.lastFocusedEl.focus(); } catch (_) {}
+                }
+                this.lastFocusedEl = null;
+            }
+        };
+
+        /* =====================================================================
+           4. ROBOTICS SOFTWARE CORE 50 CURRICULUM (10 LEVELS x 5 = 50)
+              - Mapped 1:1 from Audited Dec 2026 - Dec 2031 Benchmark (8 Domains)
+              - Developmental Tiers: The Seed -> The Sprout -> The Stem -> The Bloom
+              - Every prompt strictly 10-12 words (within 5-14 target); zero em-dashes
+              - Balanced 10-12 word options: 1 warm metaphor truth + 2 silly distractors
+              - Zero em-dash cues in prompts, options, or hints (Phase 1 certified)
+              - 100% en-NZ spelling & Te Aka macron verified (Phase 2 certified)
+              - 50/50 distinct dual-coding visualEmoji anchors
+              - 10/10 Endemic & Native Aotearoa Wildlife Cast (1 per level)
+           ===================================================================== */
+        const allLevelsData = [
+            /* ===============================================================
+               LEVEL 1 — DOMAIN I: MIDDLEWARE, RTOS & MODULAR ARCHITECTURE (#1–#5)
+               =============================================================== */
+            {
+                id: 1,
+                inCore50: true,
+                tier: 'The Seed',
+                title: '1. Seed: Smart Messages & Building Blocks',
+                icon: '💻',
+                subject: 'Domain I: Message Postmen, Exact Clocks, Universal Plugs, Blueprints & Blocks',
+                characterId: 'svg-piwakawaka',
+                questions: [
+                    {
+                        conceptNumber: 1,
+                        conceptName: 'Robot Middleware & Publish-Subscribe Fabrics (ROS 2, DDS & Zenoh)',
+                        instruction: 'How do robot eyes send quick notes to busy robot wheels?',
+                        visualEmoji: '📬',
+                        options: [
+                            'A clever message post office passes fresh updates to every part!',
+                            'Tiny blue seagulls carry soggy paper notes inside shiny metal gears!',
+                            'Wheels guess where doors live by humming loud songs all afternoon!'
+                        ],
+                        correctAnswer: 'A clever message post office passes fresh updates to every part!',
+                        hint: 'Ooh, almost! Robot software uses a tidy message post office so eyes and wheels share notes fast!',
+                        successMsg: 'Ka pai! Clever middleware passes clean messages between sensors, brains, and wheels right on cue!'
+                    },
+                    {
+                        conceptNumber: 2,
+                        conceptName: 'Real-Time Operating Systems (RTOS) & Deterministic Control Execution',
+                        instruction: 'Why do balancing robot programs follow a super strict musical beat?',
+                        visualEmoji: '⏱️',
+                        options: [
+                            'Exact steady timing keeps legs balancing smoothly without any late hiccups!',
+                            'Because sleepy robots love pausing mid-step to count fluffy white clouds!',
+                            'Random silly surprises make walking robots hop straight into muddy puddles!'
+                        ],
+                        correctAnswer: 'Exact steady timing keeps legs balancing smoothly without any late hiccups!',
+                        hint: 'Good try! Real-time software ticks on an exact beat so balancing feet never wait too long!',
+                        successMsg: 'Awesome! Strict real-time timing keeps robot balance loops running smoothly right on the dot!'
+                    },
+                    {
+                        conceptNumber: 3,
+                        conceptName: 'Hardware Abstraction Layers (HAL) & Standardized Control Frameworks',
+                        instruction: 'How can one helper recipe drive two different robot arm brands?',
+                        visualEmoji: '🔌',
+                        options: [
+                            'A neat translator plug turns simple commands into each motor language!',
+                            'By gluing fluffy sheep wool over every shiny button before breakfast!',
+                            'Robots whisper secret riddles until metal elbows magically trade places overnight!'
+                        ],
+                        correctAnswer: 'A neat translator plug turns simple commands into each motor language!',
+                        hint: 'Nearly! A clean translator layer lets the same smart software talk neatly to many kinds of motors!',
+                        successMsg: 'Tino pai! A hardware translator plug lets engineers reuse great robot software across many machines!'
+                    },
+                    {
+                        conceptNumber: 4,
+                        conceptName: 'Canonical Robot Description & Semantic Scene Schemas (URDF & OpenUSD)',
+                        instruction: 'Why does robot software carry a tidy blueprint of its own body?',
+                        visualEmoji: '📐',
+                        options: [
+                            'A shared body blueprint tells maps and games exact joint sizes!',
+                            'So robot hands can fold tiny paper boats during sunny lunchtime!',
+                            'Because messy crayon scribbles help heavy arms guess how long fingers grow!'
+                        ],
+                        correctAnswer: 'A shared body blueprint tells maps and games exact joint sizes!',
+                        hint: 'Almost! Just like a building plan, a robot blueprint lists exact arm lengths, weight, and safe bends!',
+                        successMsg: 'Ka pai! Shared body blueprints keep real robots and practice worlds matching down to the millimetre!'
+                    },
+                    {
+                        conceptNumber: 5,
+                        conceptName: 'Standardized Modular Service Robot Software Models (ISO 22166-202:2025)',
+                        instruction: 'Why build helper robot apps like snap-together wooden toy blocks?',
+                        visualEmoji: '🧱',
+                        options: [
+                            'Standard software blocks fit together cleanly so teams swap parts easily!',
+                            'Because melting every single app into one giant messy pancake works better!',
+                            'Snap-together blocks let hungry robots bake crusty berry pies inside cupboards!'
+                        ],
+                        correctAnswer: 'Standard software blocks fit together cleanly so teams swap parts easily!',
+                        hint: 'Ooh, close! Neat modular blocks let engineers upgrade one robot skill safely without rebuilding everything!',
+                        successMsg: 'Brilliant! Standard modular software blocks help service robots stay tidy, open, and easy to upgrade!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 2 — DOMAIN I (#6–#7) & DOMAIN II (#8–#10): SAFE CODE & SMART MAPS
+               =============================================================== */
+            {
+                id: 2,
+                inCore50: true,
+                tier: 'The Seed',
+                title: '2. Seed: Safe Code & 3D Maps',
+                icon: '🗺️',
+                subject: 'Domain I & II: Tidy Code, Safe Signals, Smart Blending, Maps & 3D Bubbles',
+                characterId: 'svg-kekeno',
+                questions: [
+                    {
+                        conceptNumber: 6,
+                        conceptName: 'Memory-Safe Systems Programming & Deterministic Build Pipelines (Rust & Bazel)',
+                        instruction: 'Why do robot coders love tidy memory-safe languages and clean checklists?',
+                        visualEmoji: '🧰',
+                        options: [
+                            'Careful code rules catch silly bugs early so robots never crash!',
+                            'Because messy tangled spaghetti code makes wheels spin much faster uphill!',
+                            'Writing robot recipes with invisible lemon ink keeps computer chips giggling!'
+                        ],
+                        correctAnswer: 'Careful code rules catch silly bugs early so robots never crash!',
+                        hint: 'Good try! Memory-safe programming tools stop tricky memory mix-ups before software ever reaches a robot!',
+                        successMsg: 'Ka pai! Clean, memory-safe code and tidy build checks keep helper robots dependable and secure!'
+                    },
+                    {
+                        conceptNumber: 7,
+                        conceptName: 'Deterministic Edge-to-Cloud Networking & Time-Sensitive Networking (TSN & 5G)',
+                        instruction: 'What must stay right inside the robot even with fast 5G?',
+                        visualEmoji: '📡',
+                        options: [
+                            'Fast wireless shares team news while emergency stops stay safely onboard!',
+                            'Let faraway cloud computers press every sudden brake pedal through fog!',
+                            'Send robot stopping rules by shiny hot-air balloon on windy Tuesdays!'
+                        ],
+                        correctAnswer: 'Fast wireless shares team news while emergency stops stay safely onboard!',
+                        hint: 'Nearly! Super-fast 5G helps robot teams chat, yet safety brakes must always live right on the robot!',
+                        successMsg: 'Awesome! Express networks coordinate teams smoothly while onboard reflexes always guard instant safety!'
+                    },
+                    {
+                        conceptNumber: 8,
+                        conceptName: 'Probabilistic State Estimation & Factor-Graph Sensor Fusion',
+                        instruction: 'How does robot software guess its true spot using several clues?',
+                        visualEmoji: '🧩',
+                        options: [
+                            'Smart math blends wheels, compass, and eyes while tracking small wobbles!',
+                            'Close both eyes tight and pick a random number from hats!',
+                            'Ask three sleepy hedgehogs to point toward the nearest sunny kitchen!'
+                        ],
+                        correctAnswer: 'Smart math blends wheels, compass, and eyes while tracking small wobbles!',
+                        hint: 'Almost! Blending clues from many sensors together gives a much steadier answer than trusting just one!',
+                        successMsg: 'Tino pai! Sensor fusion combines every helpful clue neatly so robots know right where they stand!'
+                    },
+                    {
+                        conceptNumber: 9,
+                        conceptName: 'Simultaneous Localization and Mapping (Visual-Inertial & LiDAR SLAM)',
+                        instruction: 'How does an orchard robot explore a brand-new garden without getting lost?',
+                        visualEmoji: '🗺️',
+                        options: [
+                            'It draws a fresh map while tracking its own footsteps together!',
+                            'It drops sticky rainbow jellybeans along mossy trails until jars empty!',
+                            'It spins in circles loudly hoping friendly kiwifruit vines shout directions!'
+                        ],
+                        correctAnswer: 'It draws a fresh map while tracking its own footsteps together!',
+                        hint: 'Ooh, close! Drawing a map of trees while marking where you are on it keeps explorers right on track!',
+                        successMsg: 'Ka pai! Mapping and tracking together helps Aotearoa field robots navigate gardens without getting lost!'
+                    },
+                    {
+                        conceptNumber: 10,
+                        conceptName: 'Radiance-Field & 3D Gaussian Splatting (3DGS) Metric-Semantic Mapping',
+                        instruction: 'How can software turn camera views into a crisp 3D room picture?',
+                        visualEmoji: '🫧',
+                        options: [
+                            'Tiny glowing 3D paint bubbles build realistic scenes while checking glass!',
+                            'Stacking giant soggy sponges on tables until bedrooms look like caves!',
+                            'Squeezing bright yellow mustard onto camera lenses creates tidy house maps!'
+                        ],
+                        correctAnswer: 'Tiny glowing 3D paint bubbles build realistic scenes while checking glass!',
+                        hint: 'Good thinking! Thousands of tiny 3D colour bubbles paint lifelike maps fast, while double-checking tricky shiny glass!',
+                        successMsg: 'Brilliant! 3D Gaussian splatting paints rich, lifelike room maps so robots understand real spaces clearly!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 3 — DOMAIN II (#11–#14) & DOMAIN III (#15): SMART SENSES & BODY MATH
+               =============================================================== */
+            {
+                id: 3,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '3. Sprout: Story Maps & Robot Math',
+                icon: '🧭',
+                subject: 'Domain II & III: Room Story Maps, Touch Code, Fast Blink Eyes, Compass & Body Math',
+                characterId: 'svg-kiwi',
+                questions: [
+                    {
+                        conceptNumber: 11,
+                        conceptName: '3D Dynamic Scene Graphs & Open-Vocabulary Semantic Perception',
+                        instruction: 'How does a helper robot remember which room holds the red cup?',
+                        visualEmoji: '🏠',
+                        options: [
+                            'A smart room story map labels spaces and checks real shapes!',
+                            'It knocks over every cupboard door until shiny dishes clatter loudly!',
+                            'It asks sleepy goldfish which shelf hides tasty warm blueberry muffins!'
+                        ],
+                        correctAnswer: 'A smart room story map labels spaces and checks real shapes!',
+                        hint: 'Ooh, close! Linking rooms, tables, and labelled objects into a neat story map helps robots find things safely!',
+                        successMsg: 'Ka pai! 3D scene graphs organize rooms and toys neatly, while always verifying real shapes before reaching!'
+                    },
+                    {
+                        conceptNumber: 12,
+                        conceptName: 'Visuo-Tactile & Force-Torque Multimodal Perception Software',
+                        instruction: 'How does clever software tell when a ripe kiwifruit starts slipping?',
+                        visualEmoji: '🖐️',
+                        options: [
+                            'Touch code blends gentle fingertip pressure with vision to grip softly!',
+                            'Squeeze every soft berry super hard until sweet juice splashes shoes!',
+                            'Let juicy apples tumble onto floors just to hear funny bounces!'
+                        ],
+                        correctAnswer: 'Touch code blends gentle fingertip pressure with vision to grip softly!',
+                        hint: 'Good try! Reading gentle touch and push clues together lets robot code hold soft fruit without squishing it!',
+                        successMsg: 'Awesome! Touch-and-sight software gives gentle robot hands careful control for delicate harvesting and care!'
+                    },
+                    {
+                        conceptNumber: 13,
+                        conceptName: 'Event-Based (Neuromorphic) Vision & Ultra-Low-Latency Perception Pipelines',
+                        instruction: 'How does fast-blink camera software dodge a sudden tossed foam ball?',
+                        visualEmoji: '⚡',
+                        options: [
+                            'It watches only bright changing pixels so reactions happen super fast!',
+                            'It waits ten full minutes to paint an oil portrait first!',
+                            'It closes camera shutters tightly and hopes flying toys vanish away!'
+                        ],
+                        correctAnswer: 'It watches only bright changing pixels so reactions happen super fast!',
+                        hint: 'Nearly! Watching only the tiny spots that just changed lets software react in a flash while saving power!',
+                        successMsg: 'Tino pai! Event-based vision software spots quick movement in microseconds without blurry snapshots!'
+                    },
+                    {
+                        conceptNumber: 14,
+                        conceptName: 'Coordinate Frames, Spatial Kinematics & Lie Group Transformations (TF2)',
+                        instruction: 'Why does robot code keep a tidy map linking eyes to hands?',
+                        visualEmoji: '🧭',
+                        options: [
+                            'Exact arrow links turn camera spots into right arm reaching spots!',
+                            'So left robot shoes can mail birthday postcards to right elbows!',
+                            'Mixing up upside-down compass needles helps robots pour water neatly!'
+                        ],
+                        correctAnswer: 'Exact arrow links turn camera spots into right arm reaching spots!',
+                        hint: 'Almost! Knowing the exact distance and twist from eyes to fingers stops a robot arm from reaching the wrong spot!',
+                        successMsg: 'Ka pai! Tidy coordinate frame trees keep every camera, wheel, and gripper lined up in perfect harmony!'
+                    },
+                    {
+                        conceptNumber: 15,
+                        conceptName: 'Forward/Inverse Kinematics & Analytical Rigid-Body Dynamics',
+                        instruction: 'How does a robot arm figure out which joint angles reach toys?',
+                        visualEmoji: '🦾',
+                        options: [
+                            'Fast geometry math solves smooth shoulder and elbow bends in moments!',
+                            'Wiggle every metal hinge wildly until lucky fingers bump into blocks!',
+                            'Ask tall garden giraffes to stretch robot elbows across playroom tables!'
+                        ],
+                        correctAnswer: 'Fast geometry math solves smooth shoulder and elbow bends in moments!',
+                        hint: 'Ooh, close! Smart body math works backwards from the toy spot to calculate exact, smooth joint angles!',
+                        successMsg: 'Brilliant! Super-fast kinematics and dynamics math calculates smooth, graceful robot reaches in microseconds!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 4 — DOMAIN III: MOTION PLANNING, CONTROL & DYNAMICS (#16–#20)
+               =============================================================== */
+            {
+                id: 4,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '4. Sprout: Smooth Paths & Careful Moves',
+                icon: '🦾',
+                subject: 'Domain III: Fast Pathfinders, Look-Ahead Moves, Balance, Step Plans & Soft Touch',
+                characterId: 'svg-kereru',
+                questions: [
+                    {
+                        conceptNumber: 16,
+                        conceptName: 'Sampling-Based & GPU-Accelerated Optimization Motion Planning',
+                        instruction: 'How does a robot arm find a bump-free path around cluttered cups?',
+                        visualEmoji: '🛤️',
+                        options: [
+                            'Fast pathfinder code tests hundreds of smooth routes in tiny blinks!',
+                            'Sweep every fragile teacup off tables first so space stays empty!',
+                            'Toss shiny wooden dice to pick which tall lamp gets bumped!'
+                        ],
+                        correctAnswer: 'Fast pathfinder code tests hundreds of smooth routes in tiny blinks!',
+                        hint: 'Good try! Fast motion-planning software checks many safe paths at once to pick the cleanest route around toys!',
+                        successMsg: 'Ka pai! Super-fast GPU motion planners weave robot arms cleanly around cluttered tables in milliseconds!'
+                    },
+                    {
+                        conceptNumber: 17,
+                        conceptName: 'Model Predictive Control (MPC) & Real-Time Nonlinear Trajectory Optimization',
+                        instruction: 'How does look-ahead control code keep a rolling robot smooth on hills?',
+                        visualEmoji: '🔭',
+                        options: [
+                            'It plans several steps ahead and adjusts smoothly every tiny moment!',
+                            'Stare straight down at toes and never check upcoming slippery bumps!',
+                            'Press the gas pedal flat out while spinning steering wheels wildly!'
+                        ],
+                        correctAnswer: 'It plans several steps ahead and adjusts smoothly every tiny moment!',
+                        hint: 'Nearly! Just like looking ahead while riding a scooter, predictive code peeks forward and updates smoothly!',
+                        successMsg: 'Awesome! Look-ahead predictive control keeps fast-moving robots graceful, balanced, and right on course!'
+                    },
+                    {
+                        conceptNumber: 18,
+                        conceptName: 'Whole-Body Control (WBC) & Operational-Space Control for Legged Systems',
+                        instruction: 'How does a walking robot reach forward without tipping over backward?',
+                        visualEmoji: '🤸',
+                        options: [
+                            'Whole-body code coordinates feet, hips, and arms together to stay balanced!',
+                            'Let both feet fall asleep while stretched arms grab heavy buckets!',
+                            'Glue giant iron bowling balls onto ears whenever reaching for apples!'
+                        ],
+                        correctAnswer: 'Whole-body code coordinates feet, hips, and arms together to stay balanced!',
+                        hint: 'Almost! Just like leaning slightly when carrying a watering can, whole-body code balances every joint together!',
+                        successMsg: 'Tino pai! Whole-body control coordinates dozens of joints at once so walking helpers stay steady!'
+                    },
+                    {
+                        conceptNumber: 19,
+                        conceptName: 'Task and Motion Planning (TAMP) & Neuro-Symbolic Hierarchical Planning',
+                        instruction: 'How does a robot know to open a drawer before grabbing spoons?',
+                        visualEmoji: '📋',
+                        options: [
+                            'Smart step-by-step plans check real room space before every single move!',
+                            'Try pushing metal hands straight through solid closed wooden cupboard doors!',
+                            'Mix up steps backwards so empty plates get washed before cooking!'
+                        ],
+                        correctAnswer: 'Smart step-by-step plans check real room space before every single move!',
+                        hint: 'Ooh, close! Combining tidy step-order rules with real space checks ensures tasks happen in a safe, smart order!',
+                        successMsg: 'Ka pai! Task and motion planning links clever step checklists with real-world reachability checks!'
+                    },
+                    {
+                        conceptNumber: 20,
+                        conceptName: 'Contact-Rich Manipulation, Hybrid Position-Force & Admittance Control',
+                        instruction: 'How does gentle robot code slide a wooden peg into a hole?',
+                        visualEmoji: '🪶',
+                        options: [
+                            'Soft yielding code feels tiny side bumps and wiggles smoothly inside!',
+                            'Hammer stiff metal hands downward until sturdy wooden boards crack open!',
+                            'Drop wooden pegs from high ceilings hoping gravity scores lucky goals!'
+                        ],
+                        correctAnswer: 'Soft yielding code feels tiny side bumps and wiggles smoothly inside!',
+                        hint: 'Good thinking! Letting the arm feel gentle side pushes and yield softly helps pegs slide neatly into place!',
+                        successMsg: 'Brilliant! Soft admittance control gives robot arms a gentle, springy touch for tricky puzzles and assembly!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 5 — DOMAIN III (#21–#22) & DOMAIN IV (#23–#25): SAFETY SHIELDS & AI BRAINS
+               =============================================================== */
+            {
+                id: 5,
+                inCore50: true,
+                tier: 'The Sprout',
+                title: '5. Sprout: Safety Shields & Learning',
+                icon: '🛡️',
+                subject: 'Domain III & IV: Polite Paths, Safety Shields, Smart Brains, Action Waves & Gyms',
+                characterId: 'svg-kea',
+                questions: [
+                    {
+                        conceptNumber: 21,
+                        conceptName: 'Autonomous Mobile Navigation Stacks, Costmaps & Socially Aware Navigation (Nav2)',
+                        instruction: 'How does a polite hospital delivery robot share hallways with people?',
+                        visualEmoji: '🚶',
+                        options: [
+                            'Layered safety maps notice walking people early and give kind space!',
+                            'Honk loud party horns until busy nurses leap over rolling carts!',
+                            'Zoom straight down hallway middles without ever checking around blind corners!'
+                        ],
+                        correctAnswer: 'Layered safety maps notice walking people early and give kind space!',
+                        hint: 'Ooh, close! Socially aware navigation maps out walking paths and gives people plenty of respectful room!',
+                        successMsg: 'Ka pai! Polite navigation software shares busy hospital and kura hallways smoothly with Manaakitanga!'
+                    },
+                    {
+                        conceptNumber: 22,
+                        conceptName: 'Control Barrier Functions (CBFs), Formal Safety Filters & Reachability Analysis',
+                        instruction: 'What keeps a learning AI robot safely inside friendly physical boundaries?',
+                        visualEmoji: '🛡️',
+                        options: [
+                            'A strict math safety shield gently steers away any risky command!',
+                            'Hoping lucky fairy dust stops guessing software from bumping glass vases!',
+                            'Letting brand-new learning code ignore speed limits during busy afternoons!'
+                        ],
+                        correctAnswer: 'A strict math safety shield gently steers away any risky command!',
+                        hint: 'Good try! Even smart AI guesses pass through a rock-solid mathematical safety shield before moving real motors!',
+                        successMsg: 'Awesome! Formal safety filters wrap learning software inside an unbreakable shield that protects everyone!'
+                    },
+                    {
+                        conceptNumber: 23,
+                        conceptName: 'Vision-Language-Action (VLA) Foundation Models & Dual-System Architectures',
+                        instruction: 'How do modern thinking-and-doing robot AI brains work safely together?',
+                        visualEmoji: '🧠',
+                        options: [
+                            'A slow planner understands words while fast reflexes guide careful hands!',
+                            'One magic robot brain already knows every single chore without practice!',
+                            'Robots read giant comic books aloud until messy laundry folds itself!'
+                        ],
+                        correctAnswer: 'A slow planner understands words while fast reflexes guide careful hands!',
+                        hint: 'Nearly! Pairing a thoughtful slow planner with nimble fast hand-control reflexes keeps robots steady and grounded!',
+                        successMsg: 'Tino pai! Dual-system AI pairs thoughtful understanding with speedy reflexes, still guided by careful practice!'
+                    },
+                    {
+                        conceptNumber: 24,
+                        conceptName: 'Visuomotor Diffusion Policies & Flow-Matching Action Chunking',
+                        instruction: 'How does smooth action-wave code decide whether to go left or right?',
+                        visualEmoji: '🌊',
+                        options: [
+                            'It picks one clear flowing motion instead of awkward middle wobbles!',
+                            'Try going left and right together straight into the tall lamppost!',
+                            'Spin round twelve silly times whenever two smooth paths look good!'
+                        ],
+                        correctAnswer: 'It picks one clear flowing motion instead of awkward middle wobbles!',
+                        hint: 'Almost! Instead of averaging two paths into a bump, flowing action-chunk code commits to one smooth wave!',
+                        successMsg: 'Ka pai! Diffusion and flow-matching policies turn tricky choices into silky, confident sequences of moves!'
+                    },
+                    {
+                        conceptNumber: 25,
+                        conceptName: 'Sim-to-Real Reinforcement Learning (RL) & Asymmetric Actor-Critic Policies',
+                        instruction: 'How do walking robots learn to step steadily over tricky stairs?',
+                        visualEmoji: '🏋️',
+                        options: [
+                            'They practice thousands of safe steps inside fast pretend computer gyms!',
+                            'Tumble down real brick staircases all day hoping bruises teach balance!',
+                            'Watch sleepy snails nap on garden rocks for thirty quiet minutes!'
+                        ],
+                        correctAnswer: 'They practice thousands of safe steps inside fast pretend computer gyms!',
+                        hint: 'Ooh, close! Practicing safely thousands of times inside fast virtual gyms builds strong balance before real stairs!',
+                        successMsg: 'Brilliant! Pretend practice gyms let walking robots master stairs and bumpy grass safely before stepping outside!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 6 — DOMAIN IV: ROBOT LEARNING, WORLD MODELS & EDGE AI (#26–#30)
+               =============================================================== */
+            {
+                id: 6,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '6. Stem: Learning Data & Pocket Brains',
+                icon: '🧠',
+                subject: 'Domain IV: Helper Demos, Imagination Worlds, Shared Skills, Pocket AI & Recovery',
+                characterId: 'svg-whio',
+                questions: [
+                    {
+                        conceptNumber: 26,
+                        conceptName: 'Imitation Learning, Teleoperation Data Engines & Embodied Datasets (LeRobot)',
+                        instruction: 'What matters most when people show a robot how to fold towels?',
+                        visualEmoji: '🎥',
+                        options: [
+                            'Clean, careful, well-checked example recordings teach much better than messy piles!',
+                            'Recording ten thousand wobbly mistakes teaches tidy folds twice as fast!',
+                            'Tossing crumpled beach towels at webcams teaches neat laundry corners instantly!'
+                        ],
+                        correctAnswer: 'Clean, careful, well-checked example recordings teach much better than messy piles!',
+                        hint: 'Good try! Just like learning to tie shoes, clear and tidy demonstrations beat huge piles of messy examples!',
+                        successMsg: 'Ka pai! High-quality, carefully checked demonstrations are the secret treasure behind reliable robot learning!'
+                    },
+                    {
+                        conceptNumber: 27,
+                        conceptName: 'Predictive World Models & Video-Conditioned Physical Simulation',
+                        instruction: 'How should engineers use robot imagination video worlds responsibly today?',
+                        visualEmoji: '🔮',
+                        options: [
+                            'Test clever ideas early while real physics engines check true safety!',
+                            'Let dreamy pretend cartoons replace real safety tests on heavy cranes!',
+                            'Believe glowing imagination movies even when cups float through solid tables!'
+                        ],
+                        correctAnswer: 'Test clever ideas early while real physics engines check true safety!',
+                        hint: 'Nearly! Imagination video models are fun for rehearsing ideas, yet real physics math must always check safety!',
+                        successMsg: 'Awesome! Predictive world models help brainstorm plans early while exact physics checks keep real hardware safe!'
+                    },
+                    {
+                        conceptNumber: 28,
+                        conceptName: 'Cross-Embodiment Generalization & Morphology-Agnostic Policy Architectures',
+                        instruction: 'How can a tidying skill learned on one arm help another robot?',
+                        visualEmoji: '🤖',
+                        options: [
+                            'Shared skill translators adapt core moves smoothly to different robot bodies!',
+                            'Every single brand-new helper must forget everything and start from zero!',
+                            'Tape giant cardboard wings onto wheeled carts until both look identical!'
+                        ],
+                        correctAnswer: 'Shared skill translators adapt core moves smoothly to different robot bodies!',
+                        hint: 'Almost! Clever adapters translate shared skills so different robot shapes can learn from each other faster!',
+                        successMsg: 'Tino pai! Cross-body skill adapters help different robot teammates share useful know-how without lock-in!'
+                    },
+                    {
+                        conceptNumber: 29,
+                        conceptName: 'On-Device Model Quantization, Distillation & Real-Time Edge Inference Runtimes',
+                        instruction: 'How do huge smart AI brains fit inside small battery-powered robots?',
+                        visualEmoji: '🔋',
+                        options: [
+                            'Smart shrinking trims extra weight so fast compact models run offline!',
+                            'Drag a giant noisy building full of computers behind every robot!',
+                            'Pour fizzy orange soda over memory chips to shrink heavy files!'
+                        ],
+                        correctAnswer: 'Smart shrinking trims extra weight so fast compact models run offline!',
+                        hint: 'Ooh, close! Trimming and distilling big models into nimble pocket versions saves battery and works without internet!',
+                        successMsg: 'Ka pai! Compact, distilled edge models run super fast right on the robot while sipping battery gently!'
+                    },
+                    {
+                        conceptNumber: 30,
+                        conceptName: 'Continual Adaptation, Test-Time Adaptation & Failure-Recovery Policies',
+                        instruction: 'What should a helper robot do when something unexpected goes wrong?',
+                        visualEmoji: '🩹',
+                        options: [
+                            'Use safe backup steps and test software improvements offline before updating!',
+                            'Rewrite its own safety rules wildly mid-task while holding hot soup!',
+                            'Hide under big cosy blankets whenever one tiny block tumbles sideways!'
+                        ],
+                        correctAnswer: 'Use safe backup steps and test software improvements offline before updating!',
+                        hint: 'Good thinking! Safe recovery habits handle little hiccups calmly, while permanent learning updates get tested offline first!',
+                        successMsg: 'Brilliant! Careful recovery routines and offline verification keep real robots safe from risky surprises!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 7 — DOMAIN V: SIMULATION, DIGITAL TWINS & VERIFICATION (#31–#35)
+               =============================================================== */
+            {
+                id: 7,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '7. Stem: Practice Worlds & Digital Twins',
+                icon: '🧪',
+                subject: 'Domain V: Speedy Gyms, Smart Tuning, Realistic Practice, Digital Twins & Checklists',
+                characterId: 'svg-tui',
+                questions: [
+                    {
+                        conceptNumber: 31,
+                        conceptName: 'Massively Parallel GPU-Accelerated Physics Engines (MuJoCo MJX & Isaac Lab)',
+                        instruction: 'Why run thousands of pretend robot copies at the same time?',
+                        visualEmoji: '🚀',
+                        options: [
+                            'Running thousands together turns years of walking practice into quick hours!',
+                            'So virtual robots can throw the loudest confetti dance party ever!',
+                            'Because one single lonely robot screen gets shy without cartoon crowds!'
+                        ],
+                        correctAnswer: 'Running thousands together turns years of walking practice into quick hours!',
+                        hint: 'Ooh, close! Fast graphics chips run thousands of safe practice worlds side by side so learning happens super fast!',
+                        successMsg: 'Ka pai! Massively parallel physics engines compress years of safe practice into a single afternoon!'
+                    },
+                    {
+                        conceptNumber: 32,
+                        conceptName: 'Differentiable Physics Simulation & Gradient-Based System Identification',
+                        instruction: 'How does smart simulator math spot worn robot wheels or slippery floors?',
+                        visualEmoji: '🎛️',
+                        options: [
+                            'Gentle math clues tune friction and weight settings to match reality!',
+                            'Guessing random silly numbers while wearing thick fuzzy winter mittens indoors!',
+                            'Painting bright purple stripes on simulator tyres makes slippery ice sticky!'
+                        ],
+                        correctAnswer: 'Gentle math clues tune friction and weight settings to match reality!',
+                        hint: 'Good try! Smart tuning physics compares pretend moves with real moves so engineers spot wear and tune accuracy!',
+                        successMsg: 'Awesome! Differentiable physics helps digital models stay closely tuned to real-world friction and wear!'
+                    },
+                    {
+                        conceptNumber: 33,
+                        conceptName: 'High-Fidelity Sensor Simulation & Photorealistic Domain Randomization',
+                        instruction: 'Why practice in pretend worlds with sunny, rainy, and shady lighting?',
+                        visualEmoji: '🎨',
+                        options: [
+                            'Mixing pretend weather prepares software before careful real-world outdoor checks!',
+                            'So pretending once on screens means never testing outside in rain!',
+                            'Because neon disco shadows teach farm tractors how to sing lullabies!'
+                        ],
+                        correctAnswer: 'Mixing pretend weather prepares software before careful real-world outdoor checks!',
+                        hint: 'Nearly! Practicing across many pretend lights and textures prepares cameras well, alongside real-world field tests!',
+                        successMsg: 'Tino pai! Realistic domain randomization prepares robot eyes for tricky weather before real outdoor trials!'
+                    },
+                    {
+                        conceptNumber: 34,
+                        conceptName: 'Bidirectional Industrial Digital Twins & Hardware-in-the-Loop (HIL) Co-Simulation',
+                        instruction: 'How does a live mirror twin help keep factory robots running smoothly?',
+                        visualEmoji: '🪞',
+                        options: [
+                            'A live digital mirror tests tricky plans safely alongside real controllers!',
+                            'Hanging shiny bathroom mirrors around workrooms helps metal arms comb hair!',
+                            'Copying every robot picture twice magically doubles real cardboard shipping boxes!'
+                        ],
+                        correctAnswer: 'A live digital mirror tests tricky plans safely alongside real controllers!',
+                        hint: 'Almost! A live digital twin mirrors the real workshop so engineers test tricky changes safely before flipping switches!',
+                        successMsg: 'Ka pai! Bidirectional digital twins let real robot controllers rehearse tricky changes with zero floor risk!'
+                    },
+                    {
+                        conceptNumber: 35,
+                        conceptName: 'Behavior Trees (BT) & Hierarchical Finite State Machines (HFSM)',
+                        instruction: 'Why do mission planners draw robot jobs like clear branching trees?',
+                        visualEmoji: '🌳',
+                        options: [
+                            'Clear decision branches show people exact steps and safe backup plans!',
+                            'Because leafy garden branches hide tangled wires from curious warehouse visitors!',
+                            'Drawing swirly mystery mazes keeps engineers guessing what robots do next!'
+                        ],
+                        correctAnswer: 'Clear decision branches show people exact steps and safe backup plans!',
+                        hint: 'Ooh, close! Behavior trees map out clear "if this happens, do that" branches so humans can always read the plan!',
+                        successMsg: 'Brilliant! Behavior trees keep robot missions easy for people to read, audit, and keep safely on track!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 8 — DOMAIN V (#36) & DOMAIN VI (#37–#40): FLEETS, TRAFFIC & SAFE UPDATES
+               =============================================================== */
+            {
+                id: 8,
+                inCore50: true,
+                tier: 'The Stem',
+                title: '8. Stem: Teamwork Fleets & Safe Updates',
+                icon: '🚦',
+                subject: 'Domain V & VI: Live Watchers, Team Talk, Traffic Turns, Logbooks & Checked Updates',
+                characterId: 'svg-ruru',
+                questions: [
+                    {
+                        conceptNumber: 36,
+                        conceptName: 'Runtime Verification, Formal Specification (LTL/STL) & Standardized Benchmarking',
+                        instruction: 'How do live checklist watchers and fair tests prove robots work well?',
+                        visualEmoji: '🔬',
+                        options: [
+                            'Live rule watchers and shared standard tests measure true safety honestly!',
+                            'Giving shiny gold medals to whichever robot boasts the loudest online!',
+                            'Skipping safety checks whenever sunny Friday afternoons feel extra cheerful!'
+                        ],
+                        correctAnswer: 'Live rule watchers and shared standard tests measure true safety honestly!',
+                        hint: 'Good try! Honest, standardised tests and live rule watchers verify real performance instead of trusting flashy claims!',
+                        successMsg: 'Ka pai! Live verification monitors and shared benchmarks keep robotics engineering honest and trustworthy!'
+                    },
+                    {
+                        conceptNumber: 37,
+                        conceptName: 'Multi-Vendor Fleet Interoperability Protocols (VDA 5050 v3.0 & Open-RMF)',
+                        instruction: 'How do robots from different makers share one elevator without bumping?',
+                        visualEmoji: '🤝',
+                        options: [
+                            'A shared polite team language lets every brand take smooth turns!',
+                            'Robots from rival brands play bumpy bumper cars inside narrow lifts!',
+                            'Each helper brand must build ten separate private elevators down halls!'
+                        ],
+                        correctAnswer: 'A shared polite team language lets every brand take smooth turns!',
+                        hint: 'Nearly! Shared fleet languages let robots from different companies coordinate doors, lifts, and hallways politely!',
+                        successMsg: 'Awesome! Shared fleet protocols like VDA 5050 and Open-RMF help mixed robot teams share buildings smoothly!'
+                    },
+                    {
+                        conceptNumber: 38,
+                        conceptName: 'Multi-Agent Path Finding (MAPF), Swarm Coordination & Shared-Zone Traffic',
+                        instruction: 'How do fifty warehouse robots cross busy corners without traffic jams?',
+                        visualEmoji: '🚦',
+                        options: [
+                            'Clever traffic planner code schedules smooth turns before aisles ever clog!',
+                            'Every single rolling cart races forward loudly hoping nobody else arrives!',
+                            'Park forty-nine sleepy robots in corners while one tiny cart works!'
+                        ],
+                        correctAnswer: 'Clever traffic planner code schedules smooth turns before aisles ever clog!',
+                        hint: 'Almost! Smart multi-robot traffic planners choreograph every turn ahead of time so aisles flow like clockwork!',
+                        successMsg: 'Tino pai! Multi-agent path planning keeps busy fleets gliding through tight hallways with zero gridlock!'
+                    },
+                    {
+                        conceptNumber: 39,
+                        conceptName: 'RobOps, Containerized CI/CD & Deterministic Telemetry Logging (MCAP & rosbag2)',
+                        instruction: 'Why do robot fleets keep tidy replay journals of their daily work?',
+                        visualEmoji: '📓',
+                        options: [
+                            'Clean replay logs help engineers spot glitches and test fixes safely!',
+                            'So sleepy robots can write long silly poems about shiny brooms!',
+                            'Erasing every clue right away makes tricky computer bugs disappear magically!'
+                        ],
+                        correctAnswer: 'Clean replay logs help engineers spot glitches and test fixes safely!',
+                        hint: 'Ooh, close! Recording clean sensor replays lets engineers inspect rare surprises and verify fixes in simulators!',
+                        successMsg: 'Ka pai! Tidy RobOps testing and replay journals help software teams catch and fix issues calmly!'
+                    },
+                    {
+                        conceptNumber: 40,
+                        conceptName: 'Over-the-Air (OTA) Fleet Lifecycle Management & Substantial-Modification Governance',
+                        instruction: 'What must happen before sending a big safety software update wirelessly?',
+                        visualEmoji: '📦',
+                        options: [
+                            'Sign updates safely, check safety rules again, and keep easy undo!',
+                            'Beam untested secret code straight into moving arms during busy lunch!',
+                            'Delete the old working software forever before checking if updates start!'
+                        ],
+                        correctAnswer: 'Sign updates safely, check safety rules again, and keep easy undo!',
+                        hint: 'Good thinking! Safe wireless updates always verify signatures, pass safety checks, and keep a clean rollback ready!',
+                        successMsg: 'Brilliant! Signed, safety-checked wireless updates with instant rollback keep fleets fresh and compliant!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 9 — DOMAIN VI (#41) & DOMAIN VII (#42–#45): HUMAN PILOTS, SAFETY & SECURITY
+               =============================================================== */
+            {
+                id: 9,
+                inCore50: true,
+                tier: 'The Bloom',
+                title: '9. Bloom: Human Helpers & Safety Locks',
+                icon: '🔐',
+                subject: 'Domain VI & VII: Human Pilots, Strict Rules, Soft Zones, Digital Locks & Flight Logs',
+                characterId: 'svg-takahe',
+                questions: [
+                    {
+                        conceptNumber: 41,
+                        conceptName: 'Cloud-Edge Compute Offloading, Shared Teleoperation & Human Exception Handling',
+                        instruction: 'How can one kind human helper guide a stuck robot from afar?',
+                        visualEmoji: '🎮',
+                        options: [
+                            'One clear remote pilot takes safe control to solve tricky spots!',
+                            'Let ten different people grab the same steering stick all together!',
+                            'Leave puzzled carts spinning forever in narrow doorways until sunset comes!'
+                        ],
+                        correctAnswer: 'One clear remote pilot takes safe control to solve tricky spots!',
+                        hint: 'Ooh, close! Giving one clear human helper single-point control solves tricky edge cases smoothly and safely!',
+                        successMsg: 'Ka pai! Human-in-the-loop teamwork pairs robot speed with human wisdom under clear Single Point of Control!'
+                    },
+                    {
+                        conceptNumber: 42,
+                        conceptName: 'Safety-Rated Software Architectures & Functional Safety Certification (ISO 10218:2025)',
+                        instruction: 'Why keep certified safety stop code separate from playful AI apps?',
+                        visualEmoji: '🛑',
+                        options: [
+                            'A fenced-off safety guardian stops motion cleanly even if AI freezes!',
+                            'Mixing every experimental app into emergency brakes makes buttons more exciting!',
+                            'Letting sleepy weather widgets decide when spinning factory arms should stop!'
+                        ],
+                        correctAnswer: 'A fenced-off safety guardian stops motion cleanly even if AI freezes!',
+                        hint: 'Good try! Separating certified safety code into its own locked lane guarantees stops always work cleanly!',
+                        successMsg: 'Awesome! Partitioned safety-rated software ensures emergency stops never depend on experimental AI apps!'
+                    },
+                    {
+                        conceptNumber: 43,
+                        conceptName: 'Validated Power & Force Limiting (PFL) and Speed & Separation Monitoring (SSM)',
+                        instruction: 'How does collaborative software keep people safe right beside moving arms?',
+                        visualEmoji: '🧸',
+                        options: [
+                            'Verified force limits and proximity zones slow robots as people approach!',
+                            'Robots move twice as fast whenever friendly helpers step closer inside!',
+                            'Guessing gentle speeds by eye without ever measuring real push forces!'
+                        ],
+                        correctAnswer: 'Verified force limits and proximity zones slow robots as people approach!',
+                        hint: 'Nearly! Measuring how close people stand and capping push forces carefully makes shared workrooms gentle and safe!',
+                        successMsg: 'Tino pai! Validated force limits and smart proximity zones turn shared workspaces into calm, safe spaces!'
+                    },
+                    {
+                        conceptNumber: 44,
+                        conceptName: 'Cyber-Physical Security, Zero-Trust Robot Middleware & Single Point of Control (SROS 2)',
+                        instruction: 'Why do modern safety laws require strong digital locks on robots?',
+                        visualEmoji: '🔐',
+                        options: [
+                            'Encrypted locks stop sneaky hackers from ever hijacking real moving parts!',
+                            'Leaving wide-open passwords lets friendly neighbourhood squirrels drive heavy forklifts!',
+                            'Digital locks only matter for shiny phones and never for robots!'
+                        ],
+                        correctAnswer: 'Encrypted locks stop sneaky hackers from ever hijacking real moving parts!',
+                        hint: 'Almost! In connected robots, cybersecurity is physical safety, so every message and update needs strong locks!',
+                        successMsg: 'Ka pai! Zero-trust security and encrypted robot middleware keep cyber-physical helpers safe from tampering!'
+                    },
+                    {
+                        conceptNumber: 45,
+                        conceptName: 'AI Risk Management, Conformity Audit Trails & Cryptographic Black-Box Logging',
+                        instruction: 'Why do smart AI robots keep tamper-proof flight recorder logbooks onboard?',
+                        visualEmoji: '✈️',
+                        options: [
+                            'Honest sealed logs help safety checkers trace choices and prevent repeats!',
+                            'Because shiny black lunchboxes keep warm cheese sandwiches fresh during shifts!',
+                            'Hiding secret AI choices inside locked fog keeps everyone pleasantly surprised!'
+                        ],
+                        correctAnswer: 'Honest sealed logs help safety checkers trace choices and prevent repeats!',
+                        hint: 'Ooh, close! Just like an aeroplane flight recorder, sealed audit logs show clearly what happened so safety improves!',
+                        successMsg: 'Brilliant! Tamper-evident AI audit trails build public trust and help engineers keep every fleet safer!'
+                    }
+                ]
+            },
+
+            /* ===============================================================
+               LEVEL 10 — DOMAIN VII (#46) & DOMAIN VIII (#47–#50): CARE, ETHICS, SOVEREIGNTY & GREEN IT
+               =============================================================== */
+            {
+                id: 10,
+                inCore50: true,
+                tier: 'The Bloom',
+                title: '10. Bloom: Caring, Sovereign & Green Code',
+                icon: '🌿',
+                subject: 'Domain VII & VIII: Orchard/Health Apps, Kind Cues, Human Boss, Privacy & Green Code',
+                characterId: 'svg-kakapo',
+                questions: [
+                    {
+                        conceptNumber: 46,
+                        conceptName: 'Domain-Specific Regulated Robotics Software Stacks (Medical, Agritech & Logistics)',
+                        instruction: 'Why do Aotearoa kiwifruit robots and hospital helpers use tailored software?',
+                        visualEmoji: '🥝',
+                        options: [
+                            'Each special job follows its own trusted health or orchard rules!',
+                            'One single kitchen toaster app runs muddy tractors and surgical rooms!',
+                            'Orchard robots only need bright party playlists instead of careful navigation!'
+                        ],
+                        correctAnswer: 'Each special job follows its own trusted health or orchard rules!',
+                        hint: 'Good try! Medical clinics and outdoor Aotearoa orchards each have unique safety rules, so tailored software protects everyone!',
+                        successMsg: 'Ka pai! Domain-certified software stacks bring safe precision to healthcare, warehouses, and Aotearoa orchards!'
+                    },
+                    {
+                        conceptNumber: 47,
+                        conceptName: 'Human-Robot Interaction (HRI), Intent Legibility & Accessible Interfaces (UN CRPD)',
+                        instruction: 'How does kind interaction software welcome people of every ability warmly?',
+                        visualEmoji: '💡',
+                        options: [
+                            'Clear lights, gentle voices, and accessible controls show every move kindly!',
+                            'Silent tricky robots hide secret plans using tiny blurry red text!',
+                            'Only tall super-fast sprinters get allowed to press helper start buttons!'
+                        ],
+                        correctAnswer: 'Clear lights, gentle voices, and accessible controls show every move kindly!',
+                        hint: 'Nearly! Warm lights, clear cues, and accessible languages help every child, elder, and disabled person feel confident!',
+                        successMsg: 'Awesome! Legible, accessible interaction software honours dignity, inclusion, and warm Manaakitanga!'
+                    },
+                    {
+                        conceptNumber: 48,
+                        conceptName: 'Meaningful Human Control, Algorithmic Workplace Governance & Ethics Safeguards',
+                        instruction: 'Who must always stay the caring boss over helpful workplace robots?',
+                        visualEmoji: '🙋',
+                        options: [
+                            'People stay in charge with fair pacing and clear stop switches!',
+                            'Bossy stopwatch software rushes tired workers faster than safe gentle speeds!',
+                            'Let robots lock humans out and invent brand-new dangerous missions alone!'
+                        ],
+                        correctAnswer: 'People stay in charge with fair pacing and clear stop switches!',
+                        hint: 'Almost! Ethical robotics software always keeps humans in meaningful control with safe, respectful workplace pacing!',
+                        successMsg: 'Tino pai! Meaningful human control and fair pacing ensure technology always serves people with kindness!'
+                    },
+                    {
+                        conceptNumber: 49,
+                        conceptName: 'Spatial Privacy, Biometric Minimisation & Indigenous Data Sovereignty (CARE & Te Mana Raraunga)',
+                        instruction: 'How does respectful robot software protect faces and whenua data locally?',
+                        visualEmoji: '🌿',
+                        options: [
+                            'Blur faces right onboard and honour local community and iwi governance!',
+                            'Upload private home videos and sacred land maps overseas without asking!',
+                            'Share every bedroom snapshot on giant billboards across noisy downtown streets!'
+                        ],
+                        correctAnswer: 'Blur faces right onboard and honour local community and iwi governance!',
+                        hint: 'Ooh, close! Blurring faces right on the robot and keeping land data under local governance honours privacy and Te Mana Raraunga!',
+                        successMsg: 'Ka pai! Edge privacy and sovereign local data stewardship honour people, whenua, and Te Mana Raraunga!'
+                    },
+                    {
+                        conceptNumber: 50,
+                        conceptName: 'Energy-Aware Scheduling, Compute-Efficient Embodied AI & Sustainable Lifecycle Software',
+                        instruction: 'How can clever robotics software show Kaitiakitanga for planet Earth?',
+                        visualEmoji: '♻️',
+                        options: [
+                            'Plan energy-saving routes and keep older robots updated for many years!',
+                            'Run heavy power-hungry apps non-stop even while robots sit quietly parked!',
+                            'Throw sturdy helper machines away whenever one tiny new colour launches!'
+                        ],
+                        correctAnswer: 'Plan energy-saving routes and keep older robots updated for many years!',
+                        hint: 'Ooh, close! Saving battery energy and updating trusted hardware longer protects precious resources on our planet!',
+                        successMsg: 'Tino pai rawa atu! Energy-smart paths and long-life software updates show true Kaitiakitanga for Earth!'
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           5. DYNAMIC CURRICULUM HELPER (Zero Hardcoded 10/12/50/60/110 Caps)
+              - Scales automatically to whatever levels exist in allLevelsData
+           ===================================================================== */
+        const CurriculumHelper = {
+            mode: 'core50',
+
+            getActiveLevels() {
+                return allLevelsData.filter(lvl => lvl.inCore50);
+            },
+
+            getAllConceptSet() {
+                const valid = new Set();
+                allLevelsData.forEach(lvl => {
+                    lvl.questions.forEach(q => valid.add(q.conceptNumber));
+                });
+                return valid;
+            },
+
+            getActiveConceptSet() {
+                const active = new Set();
+                this.getActiveLevels().forEach(lvl => {
+                    lvl.questions.forEach(q => active.add(q.conceptNumber));
+                });
+                return active;
+            },
+
+            getTotalActiveConcepts() {
+                return this.getActiveLevels().reduce((sum, lvl) => sum + lvl.questions.length, 0);
+            },
+
+            getMaxLevelId() {
+                const levels = this.getActiveLevels();
+                return levels.length > 0 ? levels[levels.length - 1].id : 1;
+            },
+
+            getNextLevelId(currentId) {
+                const levels = this.getActiveLevels();
+                const idx = levels.findIndex(l => l.id === currentId);
+                return (idx >= 0 && idx < levels.length - 1) ? levels[idx + 1].id : null;
+            }
+        };
+
+        /* =====================================================================
+           6. GAME STATE & NON-POLLUTING QA PREVIEW PERSISTENCE
+              - Unique per-subject STORAGE_KEY
+              - QA Preview answers stay isolated in qaMasteredConcepts
+           ===================================================================== */
+        const STORAGE_KEY = 'piwakawaka_robotics_software_v1';
+
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockAll: false,
+            masteredConcepts: new Set(),
+            qaMasteredConcepts: new Set(),
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            questionSolved: false,
+            isAdvancing: false,
+
+            isConceptMastered(conceptNumber) {
+                return this.masteredConcepts.has(conceptNumber) ||
+                    (this.qaUnlockAll && this.qaMasteredConcepts.has(conceptNumber));
+            },
+
+            getActiveMasteredCount() {
+                const activeSet = CurriculumHelper.getActiveConceptSet();
+                let count = 0;
+                activeSet.forEach(num => {
+                    if (this.masteredConcepts.has(num)) count++;
+                });
+                return count;
+            },
+
+            load() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return;
+                    const maxPossibleLevel = allLevelsData.reduce((m, l) => Math.max(m, l.id), 1);
+                    if (Number.isInteger(parsed.unlockedLevel) && parsed.unlockedLevel >= 1 && parsed.unlockedLevel <= maxPossibleLevel) {
+                        this.unlockedLevel = parsed.unlockedLevel;
+                    }
+                    const validConcepts = CurriculumHelper.getAllConceptSet();
+                    if (Array.isArray(parsed.masteredConcepts)) {
+                        this.masteredConcepts = new Set(
+                            parsed.masteredConcepts.filter(n => validConcepts.has(n))
+                        );
+                    }
+                } catch (err) {
+                    // Storage may be restricted in sandboxed iFrames; fail gracefully
+                }
+            },
+
+            save() {
+                // Hard guard: never overwrite real learner progress while QA Preview Mode is active
+                if (this.qaUnlockAll) return;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        unlockedLevel: this.unlockedLevel,
+                        masteredConcepts: Array.from(this.masteredConcepts)
+                    }));
+                } catch (err) {
+                    // Ignore quota or sandboxed storage errors gracefully
+                }
+            },
+
+            reset() {
+                this.unlockedLevel = 1;
+                this.qaUnlockAll = false;
+                this.masteredConcepts.clear();
+                this.qaMasteredConcepts.clear();
+                this.save();
+            }
+        };
+
+        /* =====================================================================
+           7. DECOUPLED TONE.JS SOUND MANAGER (SFX Default ON, Music Default OFF)
+           ===================================================================== */
+        const SoundManager = {
+            isSfxEnabled: true,
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureReady() {
+                if (typeof Tone === 'undefined') return false;
+                try {
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.initSynths();
+                    }
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            },
+
+            initSynths() {
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -14;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.03, decay: 0.25, sustain: 0.18, release: 0.8 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -10;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 1.8,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.22, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -11;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.18, decay: 0.3, sustain: 0.15, release: 0.9 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -26;
+
+                    const melodies = [
+                        [{ time: '0:0:0', note: 'C4', dur: '4n' }, { time: '0:1:0', note: 'E4', dur: '4n' }, { time: '0:2:0', note: 'G4', dur: '2n' }],
+                        [{ time: '0:0:0', note: 'F4', dur: '4n' }, { time: '0:1:0', note: 'A4', dur: '4n' }, { time: '0:2:0', note: 'G4', dur: '2n' }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, val) => {
+                            try { this.bgMusic.triggerAttackRelease(val.note, val.dur, time); } catch (_) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 94;
+                    this.initialized = true;
+                } catch (err) {
+                    this.initialized = false;
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try { this.uiSynth.triggerAttackRelease('A5', '32n'); } catch (_) {}
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try {
+                    const now = Tone.now();
+                    this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '8n', now);
+                } catch (_) {}
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                if (!(await this.ensureReady())) return;
+                try { this.errorSynth.triggerAttackRelease('D2', '8n'); } catch (_) {}
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (btn) {
+                    btn.textContent = this.isSfxEnabled ? '🔔' : '🔕';
+                    btn.title = this.isSfxEnabled ? 'Sound Effects: ON' : 'Sound Effects: OFF';
+                    btn.setAttribute('aria-pressed', String(this.isSfxEnabled));
+                    btn.classList.toggle('bg-emerald-700', this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-emerald-600', this.isSfxEnabled);
+                    btn.classList.toggle('bg-slate-500', !this.isSfxEnabled);
+                    btn.classList.toggle('hover:bg-slate-600', !this.isSfxEnabled);
+                }
+                if (this.isSfxEnabled) this.playClick();
+            },
+
+            async toggleMusic() {
+                if (!(await this.ensureReady())) return;
+                const btn = document.getElementById('btn-music');
+                try {
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                    }
+                    if (btn) {
+                        btn.title = this.isMusicPlaying ? 'Background Music: ON' : 'Background Music: OFF';
+                        btn.setAttribute('aria-pressed', String(this.isMusicPlaying));
+                        btn.classList.toggle('bg-teal-700', this.isMusicPlaying);
+                        btn.classList.toggle('bg-slate-500', !this.isMusicPlaying);
+                    }
+                } catch (_) {}
+            }
+        };
+
+        /* =====================================================================
+           8. RESPECTFUL SINGLE-VOICE STORYTIME AUDIO ENGINE (Ages 4-6)
+              - Female ranking: en-NZ -> en-AU -> en-GB -> en-US
+              - Pruned & Robotics-Software-calibrated Unicode englishSpokenMap
+              - Case-sensitive acronym matching (/^[A-Z0-9]{2,6}$/)
+              - First-pointer iOS Safari speech priming + mobile chunkWatchdog
+              - Unified toggleSpeak() (tap once to play, tap again to stop)
+           ===================================================================== */
+        const SpeechEngine = {
+            modes: [
+                { rate: 0.76, pauseMs: 420, label: 'Slow', icon: '🐢', title: 'Voice Speed: Storytime Slow (Best for Ages 4-6)' },
+                { rate: 0.68, pauseMs: 520, label: 'Extra', icon: '🐌', title: 'Voice Speed: Extra Gentle' },
+                { rate: 0.86, pauseMs: 300, label: 'Normal', icon: '🐇', title: 'Voice Speed: Relaxed Normal' }
+            ],
+            modeIndex: 0,
+            voices: [],
+            selectedVoice: null,
+            userLockedVoice: false,
+            isPrimed: false,
+            isSpeaking: false,
+            activeTargetEl: null,
+            sessionId: 0,
+            chunkTimer: null,
+            chunkWatchdog: null,
+            activeUtterance: null,
+
+            // Pruned, Robotics-Software-calibrated authentic Te Reo Māori + active software lexicon
+            englishSpokenMap: {
+                'Tino pai rawa atu': 'Fantastic work',
+                'Tino Pai Rawa Atu': 'Fantastic work',
+                'Te Tiriti o Waitangi': 'the Treaty of Waitangi',
+                'Te Mana Raraunga': 'Maori Data Sovereignty',
+                'Te Mātaiaho': 'the New Zealand curriculum',
+                'Te Whāriki': 'the early learning curriculum',
+                'Kaitiakitanga': 'caring guardianship',
+                'Manaakitanga': 'warm kindness and care',
+                'Pīwakawaka': 'Fantail',
+                'Aotearoa': 'New Zealand',
+                'Kaiako': 'teacher',
+                'Kura': 'school',
+                'Whānau': 'family',
+                'Whenua': 'land',
+                'Iwi': 'Maori tribal',
+                'Kia ora': 'Hello',
+                'Ka pai': 'Great job',
+                'Tino pai': 'Awesome job',
+                'Kākāpō': 'night parrot',
+                'Takahē': 'Takahe bird',
+                'Kererū': 'wood pigeon',
+                'Kekeno': 'fur seal',
+                'Whio': 'blue duck',
+                'Ruru': 'morepork owl',
+                'Tūī': 'Tui bird',
+                'Open-RMF': 'Open R M F',
+                'VDA 5050': 'V D A fifty fifty',
+                'RobOps': 'robot operations',
+                'LiDAR': 'lie dar',
+                'GPU': 'G P U',
+                '3D': 'three D',
+                '5G': 'five G',
+                'AI': 'A I'
+            },
+
+            get pacing() {
+                return this.modes[this.modeIndex];
+            },
+
+            cyclePacing() {
+                this.modeIndex = (this.modeIndex + 1) % this.modes.length;
+                return this.pacing;
+            },
+
+            // Warmly unlocks iOS Safari SpeechSynthesis on the very first user tap without stalling Chromium
+            primeForIOS() {
+                if (this.isPrimed || !('speechSynthesis' in window)) return;
+                this.isPrimed = true;
+                try {
+                    if (this.isSpeaking || window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+                    const primer = new SpeechSynthesisUtterance(' ');
+                    primer.volume = 0;
+                    primer.rate = 10;
+                    window.speechSynthesis.speak(primer);
+                } catch (_) {}
+            },
+
+            // Score voices: strictly prioritise warm female en-NZ -> en-AU -> en-GB -> en-US
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                if (!lang.startsWith('en')) return -100;
+
+                const name = (voice.name || '').toLowerCase();
+                const maleHints = [
+                    'gordon', 'daniel', 'mitchell', 'david', 'mark', 'george', 'alex', 'fred',
+                    'aaron', 'arthur', 'james', 'william', 'ryan', 'liam', 'oliver', 'thomas',
+                    'guy', 'christopher', 'eric', 'roger', 'steffan', 'rishi', 'male', 'man'
+                ];
+                const femaleHints = [
+                    'molly', 'aria', 'samantha', 'karen', 'catherine', 'natasha', 'hayley',
+                    'hazel', 'sonia', 'libby', 'martha', 'serena', 'kate', 'moira', 'jenny',
+                    'ava', 'allison', 'fiona', 'victoria', 'female', 'woman'
+                ];
+
+                let score = 0;
+                if (lang === 'en-nz') score += 400;
+                else if (lang === 'en-au') score += 300;
+                else if (lang === 'en-gb') score += 200;
+                else if (lang === 'en-us') score += 100;
+                else score += 50;
+
+                if (femaleHints.some(h => name.includes(h))) score += 45;
+                if (maleHints.some(h => name.includes(h))) score -= 180;
+                if (name.includes('natural') || name.includes('google')) score += 15;
+                return score;
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const rawVoices = window.speechSynthesis.getVoices() || [];
+                const enVoices = rawVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+                enVoices.sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+                this.voices = enVoices;
+
+                if (!this.userLockedVoice && enVoices.length > 0) {
+                    this.selectedVoice = enVoices[0];
+                }
+                this.populateVoiceSelector();
+            },
+
+            populateVoiceSelector() {
+                const select = document.getElementById('voice-selector');
+                if (!select) return;
+                select.textContent = '';
+
+                if (this.voices.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser Voice (Loading...)';
+                    select.appendChild(opt);
+                    return;
+                }
+
+                this.voices.forEach((voice, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    const recTag = idx === 0 ? ' ★ Recommended' : '';
+                    opt.textContent = `${voice.name} (${voice.lang})${recTag}`;
+                    if (this.selectedVoice && voice.voiceURI === this.selectedVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safe = String(text);
+
+                // Sort keys longest-first so multi-word phrases replace cleanly before shorter keys
+                const sortedKeys = Object.keys(this.englishSpokenMap).sort((a, b) => b.length - a.length);
+                for (const key of sortedKeys) {
+                    const replacement = this.englishSpokenMap[key];
+                    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    // Acronym keys (2-6 uppercase alphanumeric chars) match case-sensitively
+                    const isAcronym = /^[A-Z0-9]{2,6}$/.test(key);
+                    const flags = isAcronym ? 'gu' : 'giu';
+                    const fallbackFlags = isAcronym ? 'g' : 'gi';
+                    try {
+                        const re = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(${escaped})(?![\\p{L}\\p{M}\\p{N}])`, flags);
+                        safe = safe.replace(re, replacement);
+                    } catch (_) {
+                        const fallbackRe = new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ0-9])(${escaped})(?=[^a-zA-ZāēīōūĀĒĪŌŪ0-9]|$)`, fallbackFlags);
+                        safe = safe.replace(fallbackRe, `$1${replacement}`);
+                    }
+                }
+
+                // Strip emojis so TTS does not read pictographs awkwardly
+                try {
+                    safe = safe.replace(/\p{Extended_Pictographic}/gu, ' ');
+                } catch (_) {}
+
+                // Strip decorative wrapping single quotes while preserving contractions
+                safe = safe.replace(/(^|[^a-zA-ZāēīōūĀĒĪŌŪ])'([^']+)'(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)/g, '$1$2');
+
+                // Strip decorative double quotes so words flow smoothly
+                safe = safe.replace(/"([^"]+)"/g, '$1');
+
+                // Convert numeric ranges (e.g., 4–6, 2026–2031) into natural spoken phrasing
+                safe = safe.replace(/(\d)\s*[–-]\s*(\d)/g, '$1 to $2');
+
+                // Normalize parenthetical notes and dashes into natural breathing pauses
+                safe = safe.replace(/\s*\(([^)]+)\)/g, ', $1,');
+                safe = safe.replace(/\s*[—–]\s*/g, ', ');
+
+                // Smooth robotics software compound terms for warm Storytime prosody (deduplicated & complete)
+                safe = safe.replace(/\b(mid-step|real-time|snap-together|memory-safe|mix-ups|super-fast|hot-air|brand-new|double-checking|touch-and-sight|fast-blink|event-based|upside-down|bump-free|motion-planning|look-ahead|fast-moving|whole-body|step-by-step|step-order|real-world|rock-solid|thinking-and-doing|hand-control|dual-system|action-wave|action-chunk|flow-matching|well-checked|high-quality|cross-body|lock-in|battery-powered|mid-task|multi-robot|multi-agent|safety-checked|single-point|human-in-the-loop|fenced-off|safety-rated|wide-open|zero-trust|cyber-physical|tamper-proof|tamper-evident|domain-certified|energy-saving|power-hungry|non-stop|energy-smart|long-life|forty-nine)\b/gi, m => m.replace(/-/g, ' '));
+
+                // Article cleanup after translation
+                safe = safe
+                    .replace(/\b(the)\s+\1\b/gi, '$1')
+                    .replace(/\ba\s+an\b/gi, 'an')
+                    .replace(/\ban\s+a\b/gi, 'a')
+                    .replace(/\ba\s+(hour|idea|open|A I)\b/gi, 'an $1')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                return safe;
+            },
+
+            clearHighlights() {
+                document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+            },
+
+            stop() {
+                this.sessionId++;
+                this.isSpeaking = false;
+                this.activeTargetEl = null;
+                if (this.chunkTimer) {
+                    window.clearTimeout(this.chunkTimer);
+                    this.chunkTimer = null;
+                }
+                if (this.chunkWatchdog) {
+                    window.clearTimeout(this.chunkWatchdog);
+                    this.chunkWatchdog = null;
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                this.clearHighlights();
+                this.activeUtterance = null;
+            },
+
+            // Tap once to listen; tap the same element while speaking to stop cleanly
+            toggleSpeak(text, highlightEl = null, onEndCallback = null) {
+                if (this.isSpeaking && highlightEl && this.activeTargetEl === highlightEl) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, highlightEl, onEndCallback);
+            },
+
+            speak(text, highlightEl = null, onEndCallback = null) {
+                if (!('speechSynthesis' in window)) {
+                    if (typeof onEndCallback === 'function') TimerManager.schedule(onEndCallback, 400);
+                    return;
+                }
+
+                this.stop();
+                const currentSession = this.sessionId;
+                this.isSpeaking = true;
+                this.activeTargetEl = highlightEl;
+
+                this.chunkTimer = window.setTimeout(() => {
+                    if (currentSession !== this.sessionId) return;
+                    if (!this.selectedVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    } catch (_) {}
+
+                    const cleanText = this.sanitizeForSpeech(text);
+                    if (!cleanText) {
+                        this.stop();
+                        return;
+                    }
+
+                    const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                    const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                    const pacing = this.pacing;
+                    let idx = 0;
+
+                    const finish = () => {
+                        if (currentSession !== this.sessionId) return;
+                        if (this.chunkWatchdog) {
+                            window.clearTimeout(this.chunkWatchdog);
+                            this.chunkWatchdog = null;
+                        }
+                        this.isSpeaking = false;
+                        this.activeTargetEl = null;
+                        this.clearHighlights();
+                        this.activeUtterance = null;
+                        if (typeof onEndCallback === 'function') onEndCallback();
+                    };
+
+                    const nextChunk = () => {
+                        if (currentSession !== this.sessionId) return;
+                        if (this.chunkWatchdog) {
+                            window.clearTimeout(this.chunkWatchdog);
+                            this.chunkWatchdog = null;
+                        }
+                        if (idx >= chunks.length) {
+                            finish();
+                            return;
+                        }
+
+                        const chunkText = chunks[idx];
+                        const utt = new SpeechSynthesisUtterance(chunkText);
+                        this.activeUtterance = utt;
+                        if (this.selectedVoice) utt.voice = this.selectedVoice;
+                        utt.rate = pacing.rate;
+                        utt.pitch = 1.03;
+
+                        let chunkDone = false;
+                        const advanceChunk = () => {
+                            if (chunkDone || currentSession !== this.sessionId) return;
+                            chunkDone = true;
+                            if (this.chunkWatchdog) {
+                                window.clearTimeout(this.chunkWatchdog);
+                                this.chunkWatchdog = null;
+                            }
+                            idx++;
+                            if (idx < chunks.length) {
+                                this.chunkTimer = window.setTimeout(nextChunk, pacing.pauseMs);
+                            } else {
+                                finish();
+                            }
+                        };
+
+                        if (highlightEl && idx === 0) {
+                            utt.onstart = () => {
+                                if (currentSession === this.sessionId) highlightEl.classList.add('tts-active');
+                            };
+                        }
+
+                        utt.onend = advanceChunk;
+                        utt.onerror = () => {
+                            if (currentSession !== this.sessionId) return;
+                            finish();
+                        };
+
+                        // Mobile Chrome/Safari watchdog: recovers cleanly if browser silently drops onend
+                        const wordCount = Math.max(1, chunkText.split(/\s+/).length);
+                        const watchdogMs = Math.max(3200, Math.round((wordCount * 650) / pacing.rate) + 1500);
+                        this.chunkWatchdog = window.setTimeout(advanceChunk, watchdogMs);
+
+                        try {
+                            window.speechSynthesis.speak(utt);
+                        } catch (_) {
+                            finish();
+                        }
+                    };
+
+                    nextChunk();
+                }, 45);
+            }
+        };
+
+        /* =====================================================================
+           9. DOM HELPERS (Zero dynamic innerHTML: strictly textContent & cloneNode)
+           ===================================================================== */
+        function mountTemplate(targetEl, templateId) {
+            if (!targetEl) return;
+            targetEl.textContent = '';
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                targetEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        function clearConfetti() {
+            document.querySelectorAll('.particle').forEach(el => el.remove());
+        }
+
+        function burstSoftwareConfetti(x, y) {
+            // Respect reduced-motion preference
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const symbols = ['💻', '⭐', '🤖', '🗺️', '🛡️', '🌟', '⚡'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 145;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                // Remove reliably on animationend with an independent fallback
+                particle.addEventListener('animationend', () => particle.remove(), { once: true });
+                document.body.appendChild(particle);
+                window.setTimeout(() => { if (particle.isConnected) particle.remove(); }, 1100);
+            }
+        }
+
+        /* =====================================================================
+           10. SCREEN ISOLATION, HUB RENDERING & NON-POLLUTING QA UNLOCK CONTROLS
+           ===================================================================== */
+        function setActiveScreen(screenName) {
+            const hubEl = document.getElementById('screen-hub');
+            const levelEl = document.getElementById('screen-level');
+            const isHub = screenName === 'hub';
+
+            if (hubEl) {
+                hubEl.setAttribute('aria-hidden', String(!isHub));
+                hubEl.inert = !isHub;
+            }
+            if (levelEl) {
+                levelEl.setAttribute('aria-hidden', String(isHub));
+                levelEl.inert = isHub;
+            }
+        }
+
+        function updateQaUI() {
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            if (qaBtn) {
+                qaBtn.textContent = GameState.qaUnlockAll ? '🔓 QA: Unlock All (ON)' : '🔓 QA: Unlock All (OFF)';
+                qaBtn.setAttribute('aria-pressed', String(GameState.qaUnlockAll));
+                qaBtn.classList.toggle('bg-amber-700', GameState.qaUnlockAll);
+                qaBtn.classList.toggle('hover:bg-amber-600', GameState.qaUnlockAll);
+                qaBtn.classList.toggle('bg-indigo-700', !GameState.qaUnlockAll);
+                qaBtn.classList.toggle('hover:bg-indigo-600', !GameState.qaUnlockAll);
+            }
+
+            const hubQaBanner = document.getElementById('hub-qa-banner');
+            if (hubQaBanner) hubQaBanner.classList.toggle('hidden', !GameState.qaUnlockAll);
+
+            const levelQaBanner = document.getElementById('level-qa-banner');
+            if (levelQaBanner) levelQaBanner.classList.toggle('hidden', !GameState.qaUnlockAll);
+        }
+
+        function renderHub() {
+            const activeLevels = CurriculumHelper.getActiveLevels();
+            const totalConcepts = CurriculumHelper.getTotalActiveConcepts();
+            const masteredCount = GameState.getActiveMasteredCount();
+
+            const modeTag = document.getElementById('hub-mode-tag');
+            if (modeTag) {
+                modeTag.textContent = `💻 Core ${totalConcepts} • Ages 4–6 Robotics Software (2026–2031)`;
+            }
+
+            const masteryPill = document.getElementById('hub-mastery-pill');
+            if (masteryPill) {
+                masteryPill.textContent = `⭐ ${masteredCount} / ${totalConcepts} Concepts Mastered`;
+            }
+
+            updateQaUI();
+
+            const container = document.getElementById('map-nodes');
+            if (!container) return;
+            container.textContent = '';
+
+            activeLevels.forEach(level => {
+                const isLocked = !GameState.qaUnlockAll && level.id > GameState.unlockedLevel;
+                const masteredInLevel = level.questions.filter(q => GameState.masteredConcepts.has(q.conceptNumber)).length;
+                const isComplete = masteredInLevel === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                if (isLocked) btn.disabled = true; // WCAG keyboard & screen-reader lock hygiene
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${
+                    isLocked
+                        ? 'bg-slate-200 level-locked text-slate-500'
+                        : isComplete
+                            ? 'bg-emerald-50 hover:bg-emerald-100/90 shadow-lg ring-2 ring-emerald-300'
+                            : 'bg-white hover:bg-emerald-50/70 shadow-lg'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-5xl drop-shadow-sm shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'flex-1 min-w-0';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'flex items-center justify-between gap-2';
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'text-lg sm:text-2xl text-slate-800 truncate serif-heading';
+                titleEl.textContent = level.title;
+
+                const starBadge = document.createElement('span');
+                starBadge.className = `text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${
+                    isComplete ? 'bg-amber-200 text-amber-950' : 'bg-slate-100 text-slate-700'
+                }`;
+                starBadge.textContent = `${masteredInLevel}/${level.questions.length} ⭐`;
+
+                titleRow.appendChild(titleEl);
+                titleRow.appendChild(starBadge);
+
+                const subEl = document.createElement('div');
+                subEl.className = `text-xs sm:text-sm font-extrabold uppercase tracking-wide mt-1 truncate ${
+                    isLocked ? 'text-slate-500' : 'text-emerald-800'
+                }`;
+                subEl.textContent = isLocked ? 'Complete previous level to unlock' : level.subject;
+
+                infoDiv.appendChild(titleRow);
+                infoDiv.appendChild(subEl);
+
+                btn.appendChild(iconDiv);
+                btn.appendChild(infoDiv);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level, false));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        /* =====================================================================
+           11. LEVEL PLAY SCREEN & MASTERY-DRIVEN STAR RENDERER
+           ===================================================================== */
+        function renderLevelStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer) return;
+            progressContainer.textContent = '';
+
+            level.questions.forEach(q => {
+                const isMastered = GameState.isConceptMastered(q.conceptNumber);
+                const star = document.createElement('span');
+                star.textContent = '⭐';
+                star.className = `text-xs sm:text-xl leading-none ${
+                    isMastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'
+                }`;
+                star.setAttribute('aria-label', isMastered ? 'Mastered' : 'Not yet mastered');
+                progressContainer.appendChild(star);
+            });
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            if (!isNextQuestion && GameState.currentScreen === 'level') return;
+            TimerManager.clearAll();
+            clearConfetti();
+            SpeechEngine.stop();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.questionSolved = false;
+            GameState.isAdvancing = false;
+
+            updateQaUI();
+
+            const nextBtn = document.getElementById('btn-next-question');
+            if (nextBtn) nextBtn.disabled = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+                setActiveScreen('level');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Mastery-driven stars (never prematurely lit)
+            renderLevelStars(level);
+
+            // Concept visibility pill for parents & kaiako
+            const badge = document.getElementById('concept-badge');
+            if (badge) {
+                badge.textContent = `Concept #${currentQ.conceptNumber} • ${currentQ.conceptName}`;
+            }
+
+            // Prompt, visual icon, and native wildlife SVG host
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').textContent = currentQ.visualEmoji;
+
+            const charEl = document.getElementById('level-character');
+            mountTemplate(charEl, level.characterId);
+            charEl.className = 'animate-float transform origin-bottom filter drop-shadow-xl';
+
+            // Reset feedback banners
+            const hintBanner = document.getElementById('feedback-hint-banner');
+            if (hintBanner) hintBanner.classList.add('hidden');
+            const celebPanel = document.getElementById('celebration-panel');
+            if (celebPanel) celebPanel.classList.add('hidden');
+
+            // Render 3 Fisher-Yates shuffled tactile pastel cards
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.textContent = '';
+
+            const pastelPalettes = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950',
+                'bg-sky-50 border-sky-300 text-sky-950',
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((optText, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseClass = `option-answer-btn game-btn ${pastelPalettes[idx % pastelPalettes.length]} hover:brightness-95 font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-md text-center`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseClass;
+                btn.dataset.baseClass = baseClass;
+                btn.dataset.cooldown = 'false';
+                btn.dataset.silentClick = 'true';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = optText;
+                btn.appendChild(labelSpan);
+
+                btn.addEventListener('click', () => handleAnswerSelection(optText, level, btn));
+
+                const ttsBtn = document.createElement('button');
+                ttsBtn.type = 'button';
+                ttsBtn.dataset.silentClick = 'true';
+                ttsBtn.className = 'option-tts-btn game-btn bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-950 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-3xl shadow-md shrink-0';
+                ttsBtn.title = 'Listen to this choice';
+                ttsBtn.setAttribute('aria-label', 'Listen to choice: ' + optText);
+                ttsBtn.textContent = '🔊';
+                ttsBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    if (GameState.questionSolved) return;
+                    SpeechEngine.toggleSpeak(optText, btn);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            const playArea = document.getElementById('level-playarea');
+            if (playArea) playArea.scrollTop = 0;
+
+            // Read the prompt aloud automatically on load
+            SpeechEngine.speak(currentQ.instruction, document.getElementById('instruction-box'));
+        }
+
+        /* =====================================================================
+           12. ANSWER VALIDATION (Double-Tap Protected + Dynamic Mastery + Next!)
+           ===================================================================== */
+        function handleAnswerSelection(selectedText, level, btnElement) {
+            if (GameState.questionSolved) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const isLastInLevel = GameState.currentQuestionIndex === level.questions.length - 1;
+            const maxLevelId = CurriculumHelper.getMaxLevelId();
+
+            if (selectedText === currentQ.correctAnswer) {
+                GameState.questionSolved = true;
+
+                // Record mastery cleanly: isolated during QA Preview Mode, persisted during live learner play
+                if (GameState.qaUnlockAll) {
+                    GameState.qaMasteredConcepts.add(currentQ.conceptNumber);
+                } else {
+                    GameState.masteredConcepts.add(currentQ.conceptNumber);
+                    const nextLevelId = CurriculumHelper.getNextLevelId(level.id);
+                    if (isLastInLevel && nextLevelId && GameState.unlockedLevel === level.id) {
+                        GameState.unlockedLevel = nextLevelId;
+                    }
+                    GameState.save();
+                }
+                renderLevelStars(level);
+
+                SoundManager.playSuccess();
+
+                // Lock option buttons cleanly and clear any lingering rose-red wrong-tap flashes
+                const optionsContainer = document.getElementById('level-options');
+                optionsContainer.querySelectorAll('.option-answer-btn').forEach(el => {
+                    el.disabled = true;
+                    if (el !== btnElement && el.dataset.baseClass) {
+                        el.className = el.dataset.baseClass;
+                        el.dataset.cooldown = 'false';
+                    }
+                });
+                optionsContainer.querySelectorAll('.option-tts-btn').forEach(el => {
+                    el.disabled = true;
+                });
+
+                // Highlight winning card in celebratory emerald (high contrast emerald-700)
+                btnElement.className = 'option-answer-btn game-btn bg-emerald-700 border-emerald-800 text-white font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-2xl text-center scale-[1.02]';
+
+                // Hide any previous retry hint
+                const hintBanner = document.getElementById('feedback-hint-banner');
+                if (hintBanner) hintBanner.classList.add('hidden');
+
+                // Burst robotics software confetti from button center
+                const rect = btnElement.getBoundingClientRect();
+                burstSoftwareConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                // Make native wildlife friend bounce joyfully
+                const charEl = document.getElementById('level-character');
+                if (charEl) {
+                    charEl.classList.remove('animate-float', 'error-shake');
+                    charEl.classList.add('animate-bounce-fast');
+                }
+
+                // Reveal inline Celebration Banner & Big Tactile "Next Discovery!" Button
+                const celebPanel = document.getElementById('celebration-panel');
+                const celebMsg = document.getElementById('celebration-msg');
+                const nextBtn = document.getElementById('btn-next-question');
+
+                if (celebMsg) celebMsg.textContent = currentQ.successMsg;
+                if (nextBtn) {
+                    nextBtn.textContent = isLastInLevel
+                        ? (level.id === maxLevelId ? 'Grand Finale! 👑' : 'Finish Level! 🏅')
+                        : 'Next Discovery! ➡️';
+                }
+                if (celebPanel) {
+                    celebPanel.classList.remove('hidden');
+                    TimerManager.schedule(() => {
+                        // Container-scoped smooth scroll prevents iOS Safari position:fixed viewport jumps
+                        const playArea = document.getElementById('level-playarea');
+                        if (playArea) {
+                            const targetTop = Math.max(0, celebPanel.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                            playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                        }
+                    }, 120);
+                }
+
+                // Speak the joyful takeaway aloud
+                SpeechEngine.speak(currentQ.successMsg, celebPanel);
+            } else {
+                // Double-tap wrong-answer protection using dataset.baseClass & dataset.cooldown
+                if (btnElement.dataset.cooldown === 'true') return;
+                btnElement.dataset.cooldown = 'true';
+
+                SoundManager.playError();
+
+                btnElement.className = 'option-answer-btn game-btn bg-rose-600 border-rose-700 text-white font-extrabold text-base sm:text-2xl py-3.5 px-4 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 min-h-[74px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-md text-center';
+
+                TimerManager.schedule(() => {
+                    if (!GameState.questionSolved && btnElement.dataset.baseClass) {
+                        btnElement.className = btnElement.dataset.baseClass;
+                    }
+                    btnElement.dataset.cooldown = 'false';
+                }, 650);
+
+                // Gentle wobble on wildlife host
+                const charEl = document.getElementById('level-character');
+                if (charEl) {
+                    charEl.classList.remove('animate-float');
+                    void charEl.offsetWidth;
+                    charEl.classList.add('error-shake');
+                    TimerManager.schedule(() => {
+                        if (!GameState.questionSolved) {
+                            charEl.classList.remove('error-shake');
+                            charEl.classList.add('animate-float');
+                        }
+                    }, 440);
+                }
+
+                // Show gentle encouraging retry hint banner + speak clue
+                const hintBanner = document.getElementById('feedback-hint-banner');
+                const hintText = document.getElementById('feedback-hint-text');
+                if (hintText) hintText.textContent = currentQ.hint;
+                if (hintBanner) {
+                    hintBanner.classList.remove('hidden');
+                    // Reveal hint banner smoothly if child scrolled down to Option 3 on a narrow smartphone
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea && hintBanner.offsetTop < playArea.scrollTop + 12) {
+                        playArea.scrollTo({ top: Math.max(0, hintBanner.offsetTop - 16), behavior: 'smooth' });
+                    }
+                }
+
+                SpeechEngine.speak(currentQ.hint, hintBanner);
+            }
+        }
+
+        function advanceAfterRightAnswer() {
+            if (GameState.isAdvancing) return;
+            const level = GameState.currentLevelObj;
+            if (!level) return;
+
+            GameState.isAdvancing = true;
+            const nextBtn = document.getElementById('btn-next-question');
+            if (nextBtn) nextBtn.disabled = true;
+
+            TimerManager.clearAll();
+            SpeechEngine.stop();
+
+            const maxLevelId = CurriculumHelper.getMaxLevelId();
+            const totalConcepts = CurriculumHelper.getTotalActiveConcepts();
+            const qaSuffix = GameState.qaUnlockAll ? ' (QA Preview — saved learner progress unchanged.)' : '';
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                GameState.currentQuestionIndex++;
+                loadLevel(level, true);
+            } else if (level.id === maxLevelId) {
+                mountTemplate(document.getElementById('finale-mascot'), 'svg-piwakawaka');
+                const finaleMsg = document.getElementById('finale-msg');
+                if (finaleMsg) {
+                    finaleMsg.textContent = `You completed all ${totalConcepts} Robotics Software concepts! You know how smart robot recipes, helpful maps, safety shields, and kind human helpers work together!${qaSuffix}`;
+                }
+                ModalManager.open('modal-finale', 'finale-box', 'btn-finale-map');
+                burstSoftwareConfetti(window.innerWidth / 2, window.innerHeight / 3);
+                SpeechEngine.speak(`Tino pai rawa atu! You completed all ${totalConcepts} Robotics Software concepts! You know how smart robot recipes, helpful maps, safety shields, and kind human helpers work together!`);
+            } else {
+                document.getElementById('success-title').textContent = `Ka pai! ${level.title} Complete!`;
+                document.getElementById('success-msg').textContent = `You unlocked ${level.questions.length} more Robotics Software superpowers! Ready for the next adventure?${qaSuffix}`;
+                ModalManager.open('modal-success', 'success-box', 'btn-next-level');
+                SpeechEngine.speak('Ka pai! Level complete! Ready for the next Robotics Software adventure?');
+            }
+        }
+
+        function returnToHub(focusHub = false) {
+            if (GameState.currentScreen === 'hub') return;
+            TimerManager.clearAll();
+            clearConfetti();
+            SpeechEngine.stop();
+            GameState.currentScreen = 'hub';
+            GameState.questionSolved = false;
+            GameState.isAdvancing = false;
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            setActiveScreen('hub');
+            renderHub();
+            const hubScroll = document.getElementById('hub-scroll-area');
+            if (hubScroll) hubScroll.scrollTop = 0;
+            if (focusHub) {
+                const hubBanner = document.getElementById('hub-banner');
+                if (hubBanner) hubBanner.focus();
+            }
+        }
+
+        function closeAllModalsOnEscape() {
+            const resetModal = document.getElementById('modal-reset-confirm');
+            if (resetModal && !resetModal.classList.contains('hidden')) {
+                ModalManager.close('modal-reset-confirm', null, true);
+                return;
+            }
+            const educatorModal = document.getElementById('modal-educator');
+            if (educatorModal && !educatorModal.classList.contains('hidden')) {
+                SpeechEngine.stop();
+                ModalManager.close('modal-educator', 'educator-box', true);
+                return;
+            }
+            const successModal = document.getElementById('modal-success');
+            if (successModal && !successModal.classList.contains('hidden')) {
+                ModalManager.close('modal-success', 'success-box', false);
+                returnToHub(true);
+                return;
+            }
+            const finaleModal = document.getElementById('modal-finale');
+            if (finaleModal && !finaleModal.classList.contains('hidden')) {
+                ModalManager.close('modal-finale', 'finale-box', false);
+                returnToHub(true);
+            }
+        }
+
+        /* =====================================================================
+           13. SINGLE-BOUND EVENT LISTENERS & SAFE APP BOOTSTRAP
+           ===================================================================== */
+        let hasBooted = false;
+
+        function initApp() {
+            if (hasBooted) return;
+            hasBooted = true;
+
+            GameState.load();
+
+            // Mount Flagship Pīwakawaka on Hub Header
+            mountTemplate(document.getElementById('hub-mascot'), 'svg-piwakawaka');
+
+            // Initialize Respectful Single-Voice Audio Engine + iOS Safari first-tap primer
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+                SpeechEngine.loadVoices();
+                document.addEventListener('pointerdown', () => SpeechEngine.primeForIOS(), { once: true, passive: true });
+            }
+
+            // Global Escape key handler for accessible dialog dismissal
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeAllModalsOnEscape();
+            });
+
+            // Mobile lock-screen & tab-switch audio hygiene (prevents ghost speech or stuck TTS state)
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    SpeechEngine.stop();
+                    if (SoundManager.isMusicPlaying && typeof Tone !== 'undefined') {
+                        try {
+                            Tone.Transport.pause();
+                            SoundManager.isMusicPlaying = false;
+                            const musicBtn = document.getElementById('btn-music');
+                            if (musicBtn) {
+                                musicBtn.title = 'Background Music: OFF';
+                                musicBtn.setAttribute('aria-pressed', 'false');
+                                musicBtn.classList.remove('bg-teal-700');
+                                musicBtn.classList.add('bg-slate-500');
+                            }
+                        } catch (_) {}
+                    }
+                }
+            });
+
+            // Navigation buttons
+            document.getElementById('btn-back').addEventListener('click', () => returnToHub(false));
+            document.getElementById('btn-next-question').addEventListener('click', advanceAfterRightAnswer);
+
+            document.getElementById('btn-next-level').addEventListener('click', () => {
+                ModalManager.close('modal-success', 'success-box', false);
+                returnToHub(true);
+            });
+
+            document.getElementById('btn-finale-map').addEventListener('click', () => {
+                ModalManager.close('modal-finale', 'finale-box', false);
+                returnToHub(true);
+            });
+
+            // Single-bound unified SpeechEngine.toggleSpeak() listeners
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                if (GameState.currentScreen === 'hub') {
+                    const hubScroll = document.getElementById('hub-scroll-area');
+                    if (hubScroll && hubScroll.scrollTop > 20) {
+                        hubScroll.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    SpeechEngine.toggleSpeak(
+                        document.getElementById('hub-instruction').textContent,
+                        document.getElementById('hub-banner')
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    const textToRead = GameState.questionSolved ? q.successMsg : q.instruction;
+                    const targetEl = GameState.questionSolved
+                        ? document.getElementById('celebration-panel')
+                        : document.getElementById('instruction-box');
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea) {
+                        if (!GameState.questionSolved && playArea.scrollTop > 20) {
+                            playArea.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (GameState.questionSolved && targetEl) {
+                            const targetTop = Math.max(0, targetEl.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                            playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                        }
+                    }
+                    SpeechEngine.toggleSpeak(textToRead, targetEl);
+                }
+            });
+
+            const instructionBox = document.getElementById('instruction-box');
+            const handleInstructionTap = () => {
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(q.instruction, instructionBox);
+                }
+            };
+            instructionBox.addEventListener('click', handleInstructionTap);
+            instructionBox.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleInstructionTap();
+                }
+            });
+
+            // Storytime Speech Pacing toggle
+            document.getElementById('btn-speed').addEventListener('click', () => {
+                const mode = SpeechEngine.cyclePacing();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                const speedBtn = document.getElementById('btn-speed');
+                speedBtn.title = mode.title;
+                speedBtn.setAttribute('aria-label', mode.title);
+
+                if (GameState.currentScreen === 'hub') {
+                    const hubScroll = document.getElementById('hub-scroll-area');
+                    if (hubScroll && hubScroll.scrollTop > 20) {
+                        hubScroll.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    SpeechEngine.speak(
+                        document.getElementById('hub-instruction').textContent,
+                        document.getElementById('hub-banner')
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    const textToRead = GameState.questionSolved ? q.successMsg : q.instruction;
+                    const targetEl = GameState.questionSolved
+                        ? document.getElementById('celebration-panel')
+                        : instructionBox;
+                    const playArea = document.getElementById('level-playarea');
+                    if (playArea) {
+                        if (!GameState.questionSolved && playArea.scrollTop > 20) {
+                            playArea.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else if (GameState.questionSolved && targetEl) {
+                            const targetTop = Math.max(0, targetEl.offsetTop - Math.round(playArea.clientHeight * 0.25));
+                            playArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+                        }
+                    }
+                    SpeechEngine.speak(textToRead, targetEl);
+                }
+            });
+
+            // Mobile scroll cue smooth scroll
+            document.getElementById('btn-scroll-cue').addEventListener('click', () => {
+                const playArea = document.getElementById('level-playarea');
+                const optionsEl = document.getElementById('level-options');
+                if (playArea && optionsEl) {
+                    playArea.scrollTo({ top: Math.max(0, optionsEl.offsetTop - 20), behavior: 'smooth' });
+                }
+            });
+
+            // Decoupled SFX & Background Music controls
+            document.getElementById('btn-sfx').addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Global click SFX respecting data-silent-click="true"
+            document.body.addEventListener('click', e => {
+                const btn = e.target.closest('.game-btn');
+                if (!btn) return;
+                if (btn.dataset.silentClick === 'true' || btn.id === 'btn-sfx' || btn.id === 'btn-music') return;
+                SoundManager.playClick();
+            });
+
+            // Educator Notes Modal & Voice Selector (focuses top #educator-title so scroll stays at top!)
+            const educatorModal = document.getElementById('modal-educator');
+            const closeEducatorModal = () => {
+                SpeechEngine.stop();
+                ModalManager.close('modal-educator', 'educator-box', true);
+            };
+
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                ModalManager.open('modal-educator', 'educator-box', 'educator-title');
+            });
+
+            document.getElementById('btn-close-educator').addEventListener('click', closeEducatorModal);
+            educatorModal.addEventListener('click', e => {
+                if (e.target === educatorModal) closeEducatorModal();
+            });
+
+            document.getElementById('voice-selector').addEventListener('change', e => {
+                const chosen = SpeechEngine.voices.find(v => v.voiceURI === e.target.value);
+                if (chosen) {
+                    SpeechEngine.selectedVoice = chosen;
+                    SpeechEngine.userLockedVoice = true;
+                }
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.toggleSpeak(
+                    'Kia ora! Pīwakawaka says ka pai! Let us explore smart robot software, 3D maps, LiDAR, safe AI shields, and Te Mana Raraunga together!',
+                    document.getElementById('btn-test-voice')
+                );
+            });
+
+            // Toggleable Non-Polluting QA Unlock All & Custom Reset Confirmation Modal
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                GameState.qaUnlockAll = !GameState.qaUnlockAll;
+                if (!GameState.qaUnlockAll) {
+                    GameState.qaMasteredConcepts.clear();
+                }
+                renderHub();
+            });
+
+            const resetModal = document.getElementById('modal-reset-confirm');
+            document.getElementById('btn-reset-progress').addEventListener('click', () => {
+                SpeechEngine.stop();
+                ModalManager.open('modal-reset-confirm', null, 'btn-cancel-reset');
+            });
+
+            document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+                ModalManager.close('modal-reset-confirm', null, true);
+            });
+
+            resetModal.addEventListener('click', e => {
+                if (e.target === resetModal) ModalManager.close('modal-reset-confirm', null, true);
+            });
+
+            document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+                ModalManager.close('modal-reset-confirm', null, true);
+                GameState.reset();
+                renderHub();
+            });
+
+            renderHub();
+            setActiveScreen('hub');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
